@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Suggest a resource or report outdated information.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0d2440">
   <title>Contact | Pinellas Connect</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=27">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,13 +34,19 @@
   </header>
 
   <main id="main">
-    <div class="container page-intro">
+    <div class="photo-band">
+      <div class="container page-intro">
       <h1>Contact</h1>
+      </div>
     </div>
+
+    <!-- One white panel holds the page content -->
+    <div class="page-panel">
 
     <div class="container contact-layout">
       <div>
         <form id="contact-form" novalidate>
+          <p id="demo-note" class="demo-note">Demo form. Feedback is not sent.</p>
           <p class="form-note">All fields are required.</p>
           <div class="field">
             <label for="name">Name</label>
@@ -70,7 +76,6 @@
           </div>
           <div class="form-submit">
             <button class="button" type="submit" aria-describedby="demo-note">Check Form</button>
-            <p id="demo-note" class="muted">Demo form. Feedback is not sent.</p>
           </div>
         </form>
 
@@ -90,6 +95,7 @@
           <li><a href="tel:911">911</a>: emergencies</li>
         </ul>
       </aside>
+    </div>
     </div>
   </main>
 
@@ -163,8 +169,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=13"></script>
-  <script src="js/main.js?v=13"></script>
-  <script src="js/contact.js?v=13"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/main.js?v=27"></script>
+  <script src="js/contact.js?v=27"></script>
 </body>
 </html>

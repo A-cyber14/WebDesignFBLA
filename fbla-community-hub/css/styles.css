@@ -17,15 +17,22 @@
 /* ---------- 1. Colors and sizes ---------- */
 :root {
   --white: #ffffff;
-  --gray: #f4f6f7;          /* light gray for the demo bar and footer */
-  --ink: #0e1a26;           /* main text color */
-  --ink-2: #33414e;         /* paragraph text */
-  --muted: #5b6874;         /* smaller, secondary text */
-  --line: #dde2e6;          /* thin divider lines */
-  --blue: #1a5fb4;          /* links, buttons, selected items */
-  --blue-dark: #134a8e;
-  --blue-light: #e8f0fb;
-  --navy: #0b2540;          /* dark map section */
+  --gray: #f3f5f9;          /* light gray for hover backgrounds */
+  --ink: #10233f;           /* main text color */
+  --ink-2: #33445e;         /* paragraph text */
+  --muted: #52607a;         /* smaller, secondary text */
+  --line: #e3e8f0;          /* thin divider lines */
+  --blue: #1f5fbf;          /* links and selected items */
+  --blue-dark: #174a96;
+  --blue-light: #e8f0fc;    /* light blue */
+  --navy: #0d2440;          /* deep Gulf blue */
+  --page: #f7f9fc;          /* calm page background */
+  --glass: rgba(245, 249, 255, 0.72);  /* frosted panel (blurred photo shows through) */
+  --glass-solid: #f6f9fd;   /* same color, solid, for browsers without blur */
+  --card: rgba(255, 255, 255, 0.98);    /* cards inside the panel */
+  --card-shadow: 0 1px 2px rgba(5, 23, 43, 0.04), 0 6px 18px rgba(5, 23, 43, 0.06);
+  --orange: #ff8a4c;        /* sunset orange for main buttons */
+  --orange-text: #2a0f00;   /* dark text on orange */
   --red: #b42318;           /* only for 911 and urgent items */
   --red-light: #fdecea;
   --shadow: 0 6px 20px rgba(14, 26, 38, 0.08);
@@ -81,11 +88,11 @@ h3 {
 }
 
 h1 {
-  font-size: 3.5rem;
+  font-size: 3.25rem;
 }
 
 h2 {
-  font-size: 3rem;
+  font-size: 2.25rem;
 }
 
 h3 {
@@ -175,7 +182,7 @@ summary {
 
 /* ---------- 3. Layout ---------- */
 .container {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 40px;
 }
@@ -212,7 +219,7 @@ summary {
 
 .section-intro {
   max-width: 720px;
-  margin-bottom: 44px;
+  margin-bottom: 24px;
 }
 
 .section-intro .lead {
@@ -356,8 +363,9 @@ dialog {
   color: var(--ink);
 }
 
+/* A dark see-through layer behind every pop-up. The pop-up itself is solid. */
 dialog::backdrop {
-  background: rgba(14, 26, 38, 0.35);
+  background: rgba(13, 36, 64, 0.6);
 }
 
 .drawer {
@@ -366,7 +374,7 @@ dialog::backdrop {
   height: 100%;
   max-height: 100%;
   margin: 0 0 0 auto;
-  border-radius: 28px 0 0 28px;
+  border-radius: 20px 0 0 20px;
   background: var(--white);
 }
 
@@ -574,18 +582,12 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 6. Home page ---------- */
-/* The photo is the background of the hero, with a dark fade so white text is easy to read */
+/* The hero sits on the shared sunset photo (see section 18) */
 .hero {
   display: flex;
   align-items: flex-end;
   min-height: 500px;
   color: var(--white);
-  background-color: var(--navy);
-  background-image:
-    linear-gradient(rgba(8, 20, 33, 0.1), rgba(8, 20, 33, 0.45) 22%, rgba(8, 20, 33, 0.8) 42%, rgba(8, 20, 33, 0.95)),
-    url("../images/st-pete-waterfront.jpg");
-  background-size: cover;
-  background-position: center 62%;
 }
 
 .hero-content {
@@ -687,27 +689,13 @@ textarea[aria-invalid="true"] {
 }
 
 /* Two columns: heading on the left, list on the right */
-.split {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 72px;
-  align-items: start;
-}
-
-.split .lead {
-  margin-top: 14px;
-}
-
-.split .more-link {
-  margin-top: 20px;
-}
-
 /* Dark navy box with the map preview */
 .tile-dark {
   display: grid;
   grid-template-columns: 5fr 7fr;
   overflow: hidden;
-  border-radius: 28px;
+  isolation: isolate;       /* keeps the map under the sticky header */
+  border-radius: 20px;
   background: var(--navy);
   color: var(--white);
 }
@@ -723,17 +711,17 @@ textarea[aria-invalid="true"] {
 
 .tile-copy {
   align-self: center;
-  padding: 72px 56px;
+  padding: 40px 44px;
 }
 
-.tile-copy .more-link {
-  margin-top: 20px;
-  color: #9cc3ff;
+.tile-text {
+  margin: 12px 0 24px;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .map-tile-map {
   position: relative;
-  min-height: 480px;
+  min-height: 340px;
   background: #16324f;
 }
 
@@ -748,10 +736,9 @@ textarea[aria-invalid="true"] {
 /* "Need help now?" with big phone numbers */
 .urgent-band {
   display: grid;
-  grid-template-columns: 4fr 8fr;
-  gap: 56px;
-  padding-top: 44px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: center;
 }
 
 .urgent-band .lead {
@@ -771,7 +758,7 @@ textarea[aria-invalid="true"] {
 
 .number strong {
   display: block;
-  font-size: 3.5rem;
+  font-size: 3rem;
   line-height: 1.05;
 }
 
@@ -886,68 +873,63 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 8. Resources page ---------- */
-.directory-tools {
+/* Search across the top, filters in a sidebar, results on the right */
+.directory {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 24px 40px;
+  align-items: start;
+}
+
+.directory-search {
+  grid-column: 1 / -1;
+}
+
+.filter-panel {
   position: sticky;
-  top: 56px;
-  z-index: 5;
-  padding: 12px 0 14px;
+  top: 92px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--white);
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  margin-top: 12px;
+.filter-title {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
 }
 
-.toolbar .field {
-  flex: 1 1 200px;
-  max-width: 260px;
+.filter-panel .field {
+  margin-bottom: 16px;
+}
+
+.filter-panel label {
+  font-size: 0.875rem;
+}
+
+.more-filters {
   margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.toolbar label {
+.more-filters legend {
   margin-bottom: 4px;
-  color: var(--muted);
-  font-size: 0.75rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
-.toolbar select {
-  min-height: 44px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.more-filters[open] {
-  width: 100%;
-}
-
-.more-filters summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 4px;
-  color: var(--blue);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.more-filters summary::after {
-  content: "+";
-  font-size: 1.2rem;
-}
-
-.more-filters[open] summary::after {
-  content: "−";
-}
-
-.more-filters-body {
+.check {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 0.95rem;
+}
+
+.results-column {
+  min-width: 0;
 }
 
 .results-bar {
@@ -955,7 +937,7 @@ textarea[aria-invalid="true"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
-  padding: 22px 0 16px;
+  padding: 4px 0 16px;
 }
 
 .results-count {
@@ -1024,35 +1006,22 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 9. Map page ---------- */
-.map-head {
-  padding: 28px 0 16px;
-}
-
-.map-head h1 {
-  font-size: 3.25rem;
-}
-
-.map-head p {
-  color: var(--muted);
-}
-
-/* The map fills one rounded frame. The list panel floats on top of it. */
+/* One rounded frame: the list sidebar on the left, the map on the right */
 .map-frame {
   position: relative;
-  height: 80vh;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  height: calc(100vh - 300px);
   min-height: 520px;
-  margin-bottom: 40px;
   overflow: hidden;
+  isolation: isolate;       /* keeps the map under the sticky header */
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: 20px;
+  background: var(--white);
 }
 
 .map-stage {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  position: relative;
   background: #dfe9ec;
 }
 
@@ -1061,19 +1030,13 @@ textarea[aria-invalid="true"] {
 }
 
 .map-panel {
-  position: absolute;
-  top: 16px;
-  bottom: 16px;
-  left: 16px;
-  z-index: 650;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 360px;
+  min-height: 0;
   padding: 16px;
-  border-radius: 18px;
+  border-right: 1px solid var(--line);
   background: var(--white);
-  box-shadow: var(--big-shadow);
 }
 
 .map-filters {
@@ -1125,6 +1088,7 @@ textarea[aria-invalid="true"] {
 
 .map-list-item.is-active {
   background: var(--blue-light);
+  box-shadow: inset 4px 0 0 var(--blue);
 }
 
 .map-list-item h3 {
@@ -1251,7 +1215,7 @@ textarea[aria-invalid="true"] {
 }
 
 .leaflet-tile-pane {
-  filter: saturate(0.45) brightness(1.05);
+  filter: saturate(0.85);
 }
 
 .leaflet-top.leaflet-left {
@@ -1298,13 +1262,19 @@ textarea[aria-invalid="true"] {
   margin: 0;
 }
 
+/* Keep the event list at a comfortable reading width */
+.events-page {
+  max-width: 960px;
+  margin-left: 0;
+}
+
 .month-group {
-  margin-top: 44px;
+  margin-top: 32px;
 }
 
 .month-group h2 {
-  padding-bottom: 14px;
-  font-size: 2rem;
+  padding-bottom: 12px;
+  font-size: 1.5rem;
 }
 
 .event-list {
@@ -1316,7 +1286,7 @@ textarea[aria-invalid="true"] {
   position: relative;
   display: flex;
   gap: 24px;
-  padding: 22px 56px 22px 8px;
+  padding: 20px 56px 20px 16px;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
 }
@@ -1406,7 +1376,7 @@ textarea[aria-invalid="true"] {
 }
 
 .past-events {
-  margin-top: 56px;
+  margin-top: 40px;
   border-top: 1px solid var(--line);
 }
 
@@ -1419,40 +1389,55 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 11. Emergency page ---------- */
-.call-list {
-  border-top: 1px solid var(--line);
+/* Four phone numbers as a two-by-two grid of cards */
+.call-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
-.call-row-link {
+.call-card {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
   color: var(--ink);
 }
 
-.call-row-link strong {
-  font-size: 3.25rem;
+.call-card strong {
+  font-family: "Outfit", "Inter", Arial, sans-serif;
+  font-size: 2.75rem;
   line-height: 1.05;
 }
 
-.call-row-link span {
+.call-card span {
   color: var(--ink-2);
-  text-align: right;
 }
 
-.call-row-link:hover {
+.call-card:hover {
+  border-color: var(--blue);
   text-decoration: none;
 }
 
-.call-row-link:hover strong {
+.call-card:hover strong {
   color: var(--blue);
 }
 
-.call-row-link.is-911 strong {
+/* 911 gets a red edge and red number */
+.call-card.is-911 {
+  border-left: 6px solid var(--red);
+}
+
+.call-card.is-911 strong {
   color: var(--red);
+}
+
+/* The county number is long, so it is a little smaller */
+.call-card.is-long strong {
+  font-size: 2.1rem;
 }
 
 .steps {
@@ -1463,10 +1448,9 @@ textarea[aria-invalid="true"] {
 
 .step {
   display: grid;
-  grid-template-columns: 52px 1fr;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto 1fr;
   gap: 4px 12px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
   color: var(--ink);
 }
 
@@ -1479,7 +1463,7 @@ textarea[aria-invalid="true"] {
 }
 
 .step strong {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
 }
 
 .step span {
@@ -1493,6 +1477,7 @@ textarea[aria-invalid="true"] {
 }
 
 .step:hover {
+  border-color: var(--blue);
   text-decoration: none;
 }
 
@@ -1500,17 +1485,24 @@ textarea[aria-invalid="true"] {
   color: var(--blue);
 }
 
-.wide-figure {
+/* The past-storm photo sits beside the sources, near the bottom */
+.history-sources {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.history-figure {
   margin: 0;
 }
 
-/* Wide crop of the satellite image */
-.wide-figure img {
+.history-figure img {
   width: 100%;
-  height: 460px;
+  height: 260px;
   object-fit: cover;
   object-position: 45% 30%;
-  border-radius: 28px;
+  border-radius: 18px;
 }
 
 .caption {
@@ -1557,32 +1549,46 @@ textarea[aria-invalid="true"] {
   padding: 6px 0;
 }
 
+.sources-box h2 {
+  font-size: 1.5rem;
+}
+
 .sources-box ul {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0 32px;
-  margin-top: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  margin-top: 16px;
   border-top: 1px solid var(--line);
 }
 
 .sources-box li {
-  padding: 12px 0;
+  padding: 10px 0;
+  font-size: 0.95rem;
   border-bottom: 1px solid var(--line);
 }
 
 
 /* ---------- 12. About and Contact ---------- */
 /* Each About section: title on the left, text on the right */
+/* Each About section: a short title column and a wide text column, split by a thin line */
 .row {
   display: grid;
-  grid-template-columns: 4fr 8fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 14px 48px;
-  padding: 40px 0;
+  padding: 36px 0;
   border-top: 1px solid var(--line);
 }
 
+.row:first-child {
+  border-top: 0;
+}
+
 .row > h2 {
-  font-size: 2rem;
+  font-size: 1.5rem;
+}
+
+.row-body {
+  max-width: 760px;
 }
 
 .row-body p + p {
@@ -1662,9 +1668,16 @@ thead th {
 
 .contact-layout {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 96px;
-  padding-bottom: 110px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Form boxes get a moderate corner instead of a full pill */
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+  border-radius: 12px;
 }
 
 .form-note {
@@ -1711,10 +1724,11 @@ thead th {
 
 /* ---------- 13. Details pop-up ---------- */
 #details-dialog {
-  width: 620px;
+  width: 680px;
   max-width: calc(100% - 24px);
-  max-height: calc(100% - 48px);
-  border-radius: 28px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-radius: 20px;
   background: var(--white);
   box-shadow: var(--big-shadow);
 }
@@ -1724,7 +1738,7 @@ thead th {
 }
 
 .dialog-inner {
-  padding: 36px 32px 28px;
+  padding: 28px;
 }
 
 .close-button {
@@ -1743,7 +1757,8 @@ thead th {
 }
 
 #dialog-title {
-  font-size: 2.25rem;
+  padding-right: 48px;
+  font-size: 1.75rem;
 }
 
 .dialog-lead {
@@ -1751,13 +1766,25 @@ thead th {
   color: var(--ink-2);
 }
 
+/* Short facts sit in two columns. Long ones (like Eligibility) use the full width. */
 .details-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
   margin: 0;
   border-top: 1px solid var(--line);
 }
 
+.fact {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact-wide {
+  grid-column: 1 / -1;
+}
+
 .details-list dt {
-  padding-top: 14px;
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 500;
@@ -1765,8 +1792,6 @@ thead th {
 
 .details-list dd {
   margin: 2px 0 0;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
 }
 
 .details-list dd li + li {
@@ -1905,8 +1930,13 @@ html.high-contrast .search-bar {
   border: 2px solid var(--line);
 }
 
-html.high-contrast .hero {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url("../images/st-pete-waterfront.jpg");
+html.high-contrast .gradient-text {
+  background: none;
+  color: var(--ink);
+}
+
+html.high-contrast body {
+  background-image: none;
 }
 
 html.reading-highlight p:hover,
@@ -2066,11 +2096,30 @@ html.reading-spacing dd {
     border-bottom: 0;
   }
 
-  .directory-tools {
-    position: static;
+  .directory {
+    grid-template-columns: 1fr;
   }
 
-  .split,
+  /* Filters sit in one row above the results */
+  .filter-panel {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+
+  .filter-title {
+    width: 100%;
+  }
+
+  .filter-panel .field {
+    flex: 1 1 200px;
+  }
+
+  .history-sources {
+    grid-template-columns: 1fr;
+  }
+
   .tile-dark,
   .urgent-band,
   .row,
@@ -2148,8 +2197,7 @@ html.reading-spacing dd {
     padding-bottom: 16px;
   }
 
-  h1,
-  .map-head h1 {
+  h1 {
     font-size: 2.25rem;
   }
 
@@ -2200,20 +2248,15 @@ html.reading-spacing dd {
   }
 
   .number strong,
-  .call-row-link strong {
+  .call-card strong {
     font-size: 2.25rem;
   }
 
-  .call-row-link {
-    display: block;
+  .call-grid,
+  .details-list {
+    grid-template-columns: 1fr;
   }
 
-  .call-row-link span {
-    display: block;
-    text-align: left;
-  }
-
-  .toolbar .field,
   .filter-row .field {
     max-width: none;
   }
@@ -2231,7 +2274,7 @@ html.reading-spacing dd {
     width: 48px;
   }
 
-  .wide-figure img {
+  .history-figure img {
     height: 180px;
     object-position: 50% 15%;
   }
@@ -2331,7 +2374,7 @@ html.reading-spacing dd {
 .marker-cluster-small,
 .marker-cluster-medium,
 .marker-cluster-large {
-  background-color: rgba(26, 95, 180, 0.25);
+  background-color: rgba(91, 63, 196, 0.25);
 }
 
 .marker-cluster-small div,
@@ -2505,5 +2548,783 @@ html.reading-spacing dd {
 @media print {
   .a11y-launcher {
     display: none;
+  }
+}
+
+
+/* ---------- 18. Sunset look ---------- */
+/* Headings use the Outfit font */
+h1,
+h2 {
+  font-family: "Outfit", "Inter", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* The footer stays at the bottom on short pages */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--navy);
+}
+
+/* The sunset photo is one layer the size of the screen. It stays put
+   while the page scrolls over it, so it never gets stretched. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(180deg, rgba(8, 24, 48, 0.55) 0%, rgba(8, 24, 48, 0.25) 45%, rgba(8, 24, 48, 0.35) 100%),
+    url("../images/fort-pier-sunset.jpg");
+  background-size: cover;
+  background-position: center 55%;
+}
+
+main {
+  flex: 1;
+}
+
+/* ----- Header: dark navy glass ----- */
+.site-header {
+  z-index: 1000;            /* above the maps */
+  background: rgba(13, 36, 64, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.logo,
+.saved-link,
+.more-button {
+  color: var(--white);
+}
+
+.saved-link:hover,
+.saved-link[aria-current="page"],
+.more-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.nav-links a {
+  color: var(--white);
+}
+
+.nav-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* The page you are on gets a white pill */
+.nav-links a[aria-current="page"] {
+  border-bottom: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+}
+
+.nav-links .nav-emergency {
+  color: #ffc2b8;
+}
+
+.nav-links .nav-emergency[aria-current="page"] {
+  color: var(--red);
+}
+
+/* Desktop: the page links sit inside one glass pill */
+@media (min-width: 1024px) {
+  .header-inner {
+    height: 72px;
+  }
+
+  .nav-links {
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-links a {
+    padding: 7px 16px;
+  }
+}
+
+.count-badge {
+  background: var(--orange);
+  color: var(--orange-text);
+}
+
+/* A faint outline so the navy logo shows up on the dark header */
+.site-header .logo img {
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+/* ----- Photo banner: the big hero on Home, a short title banner on other pages ----- */
+/* The title area is see-through, so the shared photo shows behind it */
+.photo-band {
+  color: var(--white);
+}
+
+.photo-band h1 {
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+.photo-band .lead {
+  max-width: 720px;
+  color: #eef3fb;
+  font-size: 1.15rem;
+}
+
+/* Every inner banner is the same height. The extra space at the
+   bottom is where the white panel overlaps (48px). */
+.photo-band .page-intro {
+  padding-top: 52px;
+  padding-bottom: 96px;
+}
+
+/* ----- The frosted content panel (one per page) ----- */
+/* Only the background color is see-through, so the text stays crisp. */
+.page-panel {
+  position: relative;
+  width: calc(100% - 128px);   /* keeps the photo visible on both sides */
+  max-width: 1200px;
+  margin: -48px auto 56px;
+  padding: 44px 48px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 28px;
+  background: var(--glass-solid);   /* used if the browser can't blur */
+  box-shadow: 0 16px 48px rgba(5, 23, 43, 0.16);
+
+  /* The glass lets some dark photo through, so gray and blue text
+     inside the panel are a little darker to stay easy to read (4.5:1) */
+  --muted: #3d4860;
+  --blue: #174893;
+}
+
+/* Browsers that can blur get the frosted glass */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-panel {
+    background: var(--glass);
+    /* Blur the photo, then lift its brightness and color a little,
+       so the glass looks milky instead of gray */
+    -webkit-backdrop-filter: blur(20px) saturate(1.5) brightness(1.35);
+    backdrop-filter: blur(20px) saturate(1.5) brightness(1.35);
+  }
+}
+
+/* The Map page keeps its padding small so the map stays big */
+.page-panel.is-map {
+  padding: 16px;
+}
+
+/* Inside the panel, the panel already sets the width and side space */
+.page-panel .container {
+  max-width: none;
+  padding: 0;
+}
+
+/* No extra space above the first section or below the last one */
+.page-panel > .section:first-child,
+.page-panel > :first-child .section:first-child {
+  padding-top: 0;
+}
+
+.page-panel > .section:last-child {
+  padding-bottom: 0;
+}
+
+/* Cards inside the panel are almost solid white with a soft shadow */
+.card-grid .resource,
+.filter-panel,
+.call-card,
+.step,
+.urgent-band,
+.side-info,
+.resource-list,
+.event-list,
+.sources-box ul {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+/* ----- Buttons: sunset orange with dark text ----- */
+.button {
+  border: 0;
+  background: var(--orange);
+  color: var(--orange-text);
+  font-weight: 700;
+}
+
+.button:hover {
+  background: #ff7633;
+}
+
+.button-secondary {
+  border: 1px solid #cfdcf0;
+  background: var(--white);
+  color: var(--blue);
+}
+
+.button-secondary:hover {
+  background: var(--blue-light);
+}
+
+/* ----- Sections ----- */
+.section {
+  padding: 32px 0;
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+/* Heading on the left, link on the right */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+
+.section-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ----- Home hero ----- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.hero-content {
+  padding-top: 56px;
+  padding-bottom: 112px;     /* leaves room for the panel overlap */
+}
+
+.hero h1 {
+  max-width: 15ch;
+  margin: 0 auto 16px;
+  font-size: 4.25rem;
+  line-height: 1.02;
+}
+
+.hero-lead {
+  max-width: 52ch;
+  margin: 0 auto 28px;
+  font-size: 1.2rem;
+  color: #eef3fb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* A crisp white search bar with an orange button */
+.hero .search-bar {
+  max-width: 720px;
+  min-height: 60px;
+  margin: 0 auto;
+  border: 0;
+  background: var(--white);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  color: var(--ink);
+  text-align: left;
+}
+
+.hero .search-bar .button {
+  min-height: 48px;
+  padding: 0 28px;
+}
+
+.hero-hints {
+  margin-top: 18px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Sits above the panel overlap so it is never covered */
+.hero-credit {
+  right: 24px;
+  bottom: 60px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7rem;
+}
+
+/* ----- Browse by Need: 4 columns, 3 rows ----- */
+.need-link {
+  padding: 16px 10px;
+  font-size: 1.1rem;
+  transition: background 0.2s;
+}
+
+.need-link:hover {
+  background: var(--white);
+  color: var(--blue);
+}
+
+.need-link:hover::after {
+  color: var(--blue);
+}
+
+/* ----- Featured resources: three equal cards ----- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card-grid .resource {
+  position: relative;
+  padding: 24px;
+  border-radius: 18px;
+}
+
+.card-grid .resource-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.card-grid .resource-meta {
+  padding-right: 44px;
+}
+
+/* The bookmark sits in the top-right corner of each card */
+.card-grid .resource-actions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.card-grid .resource-side {
+  margin-top: auto;
+}
+
+/* ----- Map preview ----- */
+.tile-dark {
+  background: linear-gradient(135deg, #0d2440, #1d4a7a);
+}
+
+/* ----- Need Help Now? ----- */
+.urgent-band {
+  margin-top: 8px;
+}
+
+.urgent-band h2 {
+  white-space: nowrap;
+}
+
+/* ----- White cards with a thin border ----- */
+.resource-list,
+.event-list,
+.sources-box ul {
+  padding: 4px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+/* Don't show an empty box when a list has nothing in it */
+.resource-list:empty {
+  display: none;
+}
+
+.resource:last-child,
+.event-card:last-child,
+.sources-box li {
+  border-bottom: 0;
+}
+
+.urgent-band,
+.step,
+.side-info {
+  padding: 28px;
+  border-radius: 18px;
+}
+
+.steps {
+  gap: 20px;
+}
+
+/* ----- One resource (list row or card) ----- */
+.resource {
+  padding: 24px 0;
+}
+
+.resource-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.resource-meta .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+
+.resource-title {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+/* Cost badge, then who it is for on its own line */
+.cost-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e6f4ea;
+  color: #1e6b34;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.resource-for {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* "View Details ›" */
+.details-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.details-link::after {
+  content: "›";
+  margin-left: 6px;
+  font-size: 1.2rem;
+}
+
+.details-link:hover {
+  text-decoration: underline;
+}
+
+/* ----- Resources page ----- */
+.directory-search {
+  min-height: 56px;
+}
+
+/* Desktop list rows: the description on the left, cost, who it's for,
+   and "View Details" in a column on the right */
+@media (min-width: 1024px) {
+  .resource-list .resource-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    column-gap: 32px;
+  }
+
+  .resource-list .resource-side {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+
+  .resource-list .resource-side .cost-tag {
+    margin-top: 0;
+  }
+}
+
+/* ----- Emergency, Contact, Saved ----- */
+.demo-note {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  border-bottom: 0;
+}
+
+.events-count {
+  margin-top: 24px;
+}
+
+/* Date tiles on the Events page */
+.event-date {
+  height: fit-content;
+  padding: 10px 0;
+  border-radius: 14px;
+  background: var(--blue-light);
+  text-align: center;
+}
+
+.event-day,
+.event-month {
+  color: var(--blue-dark);
+}
+
+.event-card.is-past .event-day,
+.event-card.is-past .event-month {
+  color: var(--muted);
+}
+
+.event-card h3 {
+  font-size: 1.2rem;
+}
+
+/* ----- Footer: compact dark navy ----- */
+.site-footer {
+  padding: 28px 0 24px;
+  background: var(--navy);
+  color: #d6deea;
+}
+
+.footer-logo,
+.footer-links a,
+.footer-bottom a {
+  color: var(--white);
+}
+
+.footer-inner {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.a11y-launcher {
+  left: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  background: var(--orange);
+  color: var(--orange-text);
+}
+
+/* The text box inside the search bar is see-through, so the bar's color shows */
+.search-bar input {
+  background: transparent;
+}
+
+/* ----- High contrast: no photo and no see-through parts ----- */
+html.high-contrast .site-header,
+html.high-contrast .site-footer,
+html.high-contrast .photo-band {
+  background: #000000;
+}
+
+html.high-contrast body {
+  background: #000000;
+}
+
+html.high-contrast body::before {
+  display: none;
+}
+
+html.high-contrast .page-panel {
+  background: var(--white);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ----- Tablets ----- */
+@media (max-width: 1023px) {
+  .hero {
+    min-height: 460px;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .nav-links a {
+    padding: 6px 10px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tile-copy {
+    padding: 28px;
+  }
+
+  .map-tile-map {
+    min-height: 300px;
+  }
+
+  .map-frame {
+    height: 80vh;
+  }
+
+  .map-panel {
+    border-right: 0;
+  }
+
+  .urgent-band {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-band .page-intro {
+    padding-top: 40px;
+    padding-bottom: 76px;
+  }
+
+  .page-panel {
+    width: calc(100% - 32px);
+    margin-top: -40px;
+    padding: 32px 28px;
+  }
+}
+
+/* ----- Phones ----- */
+@media (max-width: 699px) {
+  /* Stack the photo credit under the text instead of beside it */
+  .hero {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hero-content {
+    padding-top: 40px;
+    padding-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+  }
+
+  .hero-credit {
+    margin: 0 0 12px;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .page-panel {
+    width: calc(100% - 16px);
+    margin: -24px auto 24px;
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+
+  .photo-band .page-intro {
+    padding-bottom: 52px;
+  }
+
+  /* Narrower gaps so long names like "Transportation" fit in two columns */
+  .need-grid {
+    column-gap: 16px;
+  }
+
+  .need-link {
+    padding: 14px 4px;
+    font-size: 1rem;
+  }
+
+  .hero-content {
+    padding-bottom: 16px;
+  }
+
+  .hero-credit {
+    margin-bottom: 40px;
+  }
+
+  .urgent-band h2 {
+    white-space: normal;
+  }
+
+  /* Phone menu: four links on one row, Emergency gets its own wide red button */
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  .nav-links a {
+    padding: 8px 0;
+    border-radius: 999px;
+    text-align: center;
+  }
+
+  .nav-links .nav-emergency {
+    grid-column: 1 / -1;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .nav-links .nav-emergency[aria-current="page"] {
+    background: var(--white);
+    color: var(--red);
+  }
+
+  .resource-list,
+  .event-list,
+  .sources-box ul {
+    padding: 4px 16px;
+  }
+
+  .urgent-band,
+  .step,
+  #contact-form,
+  .success-box,
+  .side-info,
+  .filter-panel,
+  .call-card {
+    padding: 20px;
+  }
+}
+
+/* ----- Very small phones ----- */
+@media (max-width: 379px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+  }
+
+  /* Skip the subtitle so the categories show on the first screen */
+  .hero-lead {
+    display: none;
+  }
+
+  .hero-content {
+    padding-top: 28px;
+  }
+
+  /* One category per row so long names like "Transportation" fit */
+  .need-grid {
+    grid-template-columns: 1fr;
   }
 }

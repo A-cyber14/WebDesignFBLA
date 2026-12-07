@@ -49,11 +49,11 @@ All the content lives in `js/data.js`, so to change a listing or add an event yo
 
 ## Design choices
 
-- Lots of white space and big headings so each page is easy to read
-- One blue color for links and buttons, and red only for 911
+- "Sunset Glass" look: a sunset photo from the Fort De Soto pier sits behind every page and frames one solid white content panel, so the photo shows around the edges but never behind the text
+- A peach-to-pink gradient for buttons and the home headline, and red only for 911
 - The same header, footer, buttons, and lists on every page
 - Works on phones, tablets, and computers
-- Thin lines between items instead of a lot of boxes
+- On the home page, the waterfront photo sits in a glowing frame next to the search bar
 
 ## Accessibility
 
@@ -69,10 +69,10 @@ On the About page I set goals, like having at least 90% of people find a food pa
 
 ## Sources and credits
 
-- Home photo: "St. Petersburg Waterfront, Florida 2019" by pasa47 on Wikimedia Commons (CC BY 2.0)
+- Background photo: "Fort Pier sunset" by Gregory Urbano on Wikimedia Commons (CC BY 2.0)
 - Emergency photo: Hurricane Milton satellite image from NOAA and CSU/CIRA (public domain)
 - Map: Leaflet and OpenStreetMap
-- Font: Inter by Rasmus Andersson
+- Fonts: Inter by Rasmus Andersson and Outfit (Google Fonts)
 - Emergency info: Pinellas County Emergency Management, the National Hurricane Center, the National Weather Service, FEMA, the 988 Lifeline, and First Contact 211
 - The design research I used (Nielsen Norman Group, WCAG 2.2, and others) is listed on the About page
 - I made the logo and icons myself

@@ -358,9 +358,14 @@ function createResourceCard(resource, headingTag) {
   return `
     <article class="resource">
       <div class="resource-info">
-        <p class="resource-meta">${category.short} · ${areaText(resource)}</p>
+        <p class="resource-meta">${icon(category.icon)}${category.short} · ${areaText(resource)}</p>
         <${headingTag} class="resource-title"><button class="details-button" type="button" data-id="${resource.id}">${resource.name}</button></${headingTag}>
         <p class="resource-text">${resource.description}</p>
+        <div class="resource-side">
+          <p class="cost-tag">${resource.cost}</p>
+          <p class="resource-for">For: ${resource.eligibility}</p>
+          <button class="details-button details-link" type="button" data-id="${resource.id}">View Details<span class="visually-hidden"> for ${resource.name}</span></button>
+        </div>
         <p class="print-only">${phoneNumbers.join(" · ")}</p>
       </div>
       <div class="resource-actions">
@@ -471,12 +476,12 @@ function openDetails(id, opener) {
     <h2 id="dialog-title">${resource.name}</h2>
     <p class="dialog-lead">${resource.description}</p>
     <dl class="details-list">
-      <dt>Phone</dt>        <dd><ul>${phones}</ul></dd>
-      <dt>Locations</dt>    <dd><ul>${locations}</ul></dd>
-      <dt>Hours</dt>        <dd>${resource.hours}</dd>
-      <dt>Eligibility</dt>  <dd>${resource.eligibility}</dd>
-      <dt>Cost</dt>         <dd>${resource.cost}</dd>
-      <dt>Service Area</dt> <dd>${serviceArea}</dd>
+      <div class="fact"><dt>Phone</dt><dd><ul>${phones}</ul></dd></div>
+      <div class="fact"><dt>Hours</dt><dd>${resource.hours}</dd></div>
+      <div class="fact"><dt>Cost</dt><dd>${resource.cost}</dd></div>
+      <div class="fact"><dt>Service Area</dt><dd>${serviceArea}</dd></div>
+      <div class="fact fact-wide"><dt>Eligibility</dt><dd>${resource.eligibility}</dd></div>
+      <div class="fact fact-wide"><dt>Locations</dt><dd><ul>${locations}</ul></dd></div>
     </dl>
     <div class="dialog-actions">${saveButton(resource)} <span class="muted">Save to Your List</span></div>
     <p class="dialog-verified">${icon("info")} <span>Hours can change, so call ahead before you go.</span></p>
@@ -508,11 +513,11 @@ function openEvent(id, opener) {
     <h2 id="dialog-title">${event.title}</h2>
     <p class="dialog-lead">${event.description}</p>
     <dl class="details-list">
-      <dt>Date</dt>      <dd>${date.full}</dd>
-      <dt>Time</dt>      <dd>${date.time} (Eastern Time)</dd>
-      <dt>Location</dt>  <dd>${event.location}<br><span class="muted">${event.city}, FL</span></dd>
-      <dt>Hosted By</dt> <dd>${event.organizer}</dd>
-      <dt>Cost</dt>      <dd>${event.cost}</dd>
+      <div class="fact"><dt>Date</dt><dd>${date.full}</dd></div>
+      <div class="fact"><dt>Time</dt><dd>${date.time} (Eastern Time)</dd></div>
+      <div class="fact"><dt>Hosted By</dt><dd>${event.organizer}</dd></div>
+      <div class="fact"><dt>Cost</dt><dd>${event.cost}</dd></div>
+      <div class="fact fact-wide"><dt>Location</dt><dd>${event.location}<br><span class="muted">${event.city}, FL</span></dd></div>
     </dl>
     <div class="dialog-actions">
       <a class="button button-small" href="map.html?city=${encodeURIComponent(event.city)}">See ${event.city} on the Map</a>

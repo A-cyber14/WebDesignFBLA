@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Why Pinellas Connect exists, how it was designed, and how success is measured.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0d2440">
   <title>About | Pinellas Connect</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=27">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,12 +34,17 @@
   </header>
 
   <main id="main">
-    <div class="container page-intro">
+    <div class="photo-band">
+      <div class="container page-intro">
       <h1>About</h1>
       <p class="lead">Pinellas Connect is an FBLA Website Design project that demonstrates how residents could find community resources in Pinellas County.</p>
+      </div>
     </div>
 
-    <div class="container" style="padding-bottom: 80px">
+    <!-- One white panel holds the page content -->
+    <div class="page-panel">
+
+    <div class="container">
       <section class="row" id="demo-data">
         <h2>About the Data</h2>
         <div class="row-body">
@@ -56,12 +61,12 @@
         <div class="row-body">
           <ul class="points">
           <li><strong>Search first.</strong> A large search bar opens the home page, because many users go straight to search [1].</li>
-          <li><strong>Filters above results.</strong> Category, city, and cost filters update results instantly, a common pattern for browsing large lists [2].</li>
-          <li><strong>Simple layout.</strong> Each page has one main heading, white space between sections, and thin lines between items instead of boxes. Blue marks links and buttons; red is used only for 911.</li>
-          <li><strong>Fewer cards.</strong> Resources and events are shown as lists, so people can scan names quickly. The home page has one photo, one map preview, and large emergency phone numbers.</li>
+          <li><strong>Filters beside results.</strong> On a computer, category, city, and cost filters sit in a sidebar next to the results and update them instantly, a common pattern for browsing large lists [2]. On phones they stack above the results.</li>
+          <li><strong>Sunset glass.</strong> A real Pinellas County sunset photo, taken at the Fort De Soto pier, sits behind every page and frames one solid white content panel. The panel is fully opaque, so the photo never gets in the way of reading. The header is frosted glass. Orange marks the main buttons. Red is used only for 911.</li>
+          <li><strong>One white panel per page.</strong> Each page's content sits in one white panel that overlaps the photo. Cards inside it use a pale blue-gray, so there are fewer boxes inside boxes. Each category has its own icon.</li>
           <li><strong>Phone first.</strong> Most U.S. adults own a smartphone [3], so every page was laid out for phones first, then tablet and desktop.</li>
           <li><strong>The same parts on every page.</strong> One header, footer, list row, button, and pop-up design, so people learn the site once.</li>
-          <li><strong>Inter typeface.</strong> Designed for reading on screens [4], with the device's own font as a backup.</li>
+          <li><strong>Two fonts.</strong> Outfit for headings and Inter for body text, both designed for screens [4].</li>
         </ul>
         </div>
       </section>
@@ -142,15 +147,16 @@
         </ol>
         <ul class="points" style="margin-top:20px">
           <li>Emergency information: Pinellas County Emergency Management, NOAA, NWS, FEMA, 988 Lifeline, and First Contact 211. See the <a href="emergency.html">Emergency page</a>.</li>
-          <li>Home photo: “St. Petersburg Waterfront, Florida 2019” by pasa47, via <a href="https://commons.wikimedia.org/wiki/File:St._Petersburg_Waterfront,_Florida_2019.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Resized and cropped.</li>
+          <li>Background photo: “Fort Pier sunset” by Gregory Urbano, via <a href="https://commons.wikimedia.org/wiki/File:Fort_Pier_sunset_(24925767377).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
           <li>Emergency image: “Hurricane Milton Eyes Florida,” GOES-16 imagery by NOAA and CSU/CIRA, via <a href="https://commons.wikimedia.org/wiki/File:Hurricane_Milton_Eyes_Florida_(CIRA_2024-10-08_-_2024010082220_g16_fd_geocolor_milton-eyes-florida_labels).png">Wikimedia Commons</a>, public domain.</li>
           <li>Map: Leaflet 1.9.4 (BSD-2-Clause). Map data © OpenStreetMap contributors (ODbL).</li>
-          <li>Font: Inter (SIL Open Font License) via Google Fonts.</li>
+          <li>Fonts: Inter and Outfit (SIL Open Font License) via Google Fonts.</li>
           <li>Logo and icons: original work for this project.</li>
           <li>Independent FBLA student project. Not affiliated with Pinellas County Government.</li>
         </ul>
         </div>
       </section>
+    </div>
     </div>
   </main>
 
@@ -224,8 +230,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=13"></script>
-  <script src="js/main.js?v=13"></script>
-  <script src="js/about.js?v=13"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/main.js?v=27"></script>
+  <script src="js/about.js?v=27"></script>
 </body>
 </html>

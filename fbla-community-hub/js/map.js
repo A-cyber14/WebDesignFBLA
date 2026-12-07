@@ -166,16 +166,10 @@ function render() {
 }
 
 
-// Frames all the pins. On wide screens the list panel covers the left
-// side of the map, so we leave extra room there.
+// Frames all the pins with a little room around the edges
 function fitPins() {
-  let leftSpace = 40;
-  if (window.innerWidth >= 1024) {
-    leftSpace = 400;
-  }
   map.fitBounds(pinLayer.getBounds(), {
-    paddingTopLeft: [leftSpace, 40],
-    paddingBottomRight: [40, 40],
+    padding: [40, 40],
     maxZoom: 14
   });
 }

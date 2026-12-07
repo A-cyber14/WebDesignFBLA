@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Search community resources in Pinellas County by category, city, and cost.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0d2440">
   <title>Resources | Pinellas Connect</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=27">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,18 +34,25 @@
   </header>
 
   <main id="main">
-    <div class="container page-intro">
+    <div class="photo-band">
+      <div class="container page-intro">
       <h1>Resources</h1>
+      </div>
     </div>
 
-    <div class="directory-tools">
-      <form id="filter-form" class="container" role="search" aria-label="Search and filter resources">
-        <div class="search-bar">
+    <!-- One white panel holds the page content -->
+    <div class="page-panel">
+
+    <div class="container">
+      <form id="filter-form" class="directory" aria-label="Search and filter resources">
+        <div class="search-bar directory-search" role="search">
           <span data-icon="search"></span>
           <label class="visually-hidden" for="search">Search resources</label>
           <input id="search" type="search" placeholder="Search by need, name, or city" autocomplete="off">
         </div>
-        <div class="toolbar">
+
+        <div class="filter-panel">
+          <h2 class="filter-title">Filters</h2>
           <div class="field">
             <label for="category">Category</label>
             <select id="category" data-fill="categories">
@@ -58,34 +65,33 @@
               <option value="all">All of Pinellas</option>
             </select>
           </div>
-          <details id="more-filters" class="more-filters">
-            <summary>More Filters<span id="more-count"></span></summary>
-            <div class="more-filters-body">
-              <label class="check"><input id="free-only" type="checkbox"> Free Only</label>
-              <label class="check"><input id="countywide-only" type="checkbox"> Serves All of Pinellas</label>
+          <fieldset class="more-filters">
+            <legend>More Filters<span id="more-count"></span></legend>
+            <label class="check"><input id="free-only" type="checkbox"> Free Only</label>
+            <label class="check"><input id="countywide-only" type="checkbox"> Serves All of Pinellas</label>
+          </fieldset>
+        </div>
+
+        <div class="results-column">
+          <div class="results-bar">
+            <p id="results-count" class="results-count"></p>
+            <p id="results-status" class="visually-hidden" aria-live="polite"></p>
+            <ul id="active-filters" class="active-filters" aria-label="Active filters"></ul>
+            <div class="results-tools">
+              <button id="reset-button" class="text-button" type="button" hidden>Reset All</button>
             </div>
-          </details>
+          </div>
+          <p id="results-note" class="results-note"></p>
+          <div id="results" class="resource-list"></div>
+          <div id="no-results" class="empty-state" hidden>
+            <span data-icon="search"></span>
+            <h2>No Matches</h2>
+            <p>Try fewer words or reset the filters. For local help, call <a href="tel:211">211</a>.</p>
+            <button id="reset-button-2" class="button" type="button">Reset All</button>
+          </div>
         </div>
       </form>
     </div>
-
-    <div class="container" style="padding-bottom: 80px">
-      <div class="results-bar">
-        <p id="results-count" class="results-count"></p>
-        <p id="results-status" class="visually-hidden" aria-live="polite"></p>
-        <ul id="active-filters" class="active-filters" aria-label="Active filters"></ul>
-        <div class="results-tools">
-          <button id="reset-button" class="text-button" type="button" hidden>Reset All</button>
-        </div>
-      </div>
-      <p id="results-note" class="results-note"></p>
-      <div id="results" class="resource-list"></div>
-      <div id="no-results" class="empty-state" hidden>
-        <span data-icon="search"></span>
-        <h2>No Matches</h2>
-        <p>Try fewer words or reset the filters. For local help, call <a href="tel:211">211</a>.</p>
-        <button id="reset-button-2" class="button" type="button">Reset All</button>
-      </div>
     </div>
   </main>
 
@@ -159,8 +165,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=13"></script>
-  <script src="js/main.js?v=13"></script>
-  <script src="js/resources.js?v=13"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/main.js?v=27"></script>
+  <script src="js/resources.js?v=27"></script>
 </body>
 </html>
