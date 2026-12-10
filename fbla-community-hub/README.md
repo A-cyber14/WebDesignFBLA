@@ -49,7 +49,7 @@ All the content lives in `js/data.js`, so to change a listing or add an event yo
 
 ## Design choices
 
-- "Sunset Glass" look: a sunset photo from the Fort De Soto pier sits behind every page and frames one solid white content panel, so the photo shows around the edges but never behind the text
+- Ocean look: an underwater photo with sunlight coming through the water sits behind every page, and each page has one dark frosted-glass panel. Aqua is for links, coral is for the main buttons
 - A peach-to-pink gradient for buttons and the home headline, and red only for 911
 - The same header, footer, buttons, and lists on every page
 - Works on phones, tablets, and computers
@@ -69,7 +69,7 @@ On the About page I set goals, like having at least 90% of people find a food pa
 
 ## Sources and credits
 
-- Background photo: "Fort Pier sunset" by Gregory Urbano on Wikimedia Commons (CC BY 2.0)
+- Background photo: "Sun light in the Underwater" by Mudasir Zainuddin on Wikimedia Commons (CC BY-SA 4.0)
 - Emergency photo: Hurricane Milton satellite image from NOAA and CSU/CIRA (public domain)
 - Map: Leaflet and OpenStreetMap
 - Fonts: Inter by Rasmus Andersson and Outfit (Google Fonts)

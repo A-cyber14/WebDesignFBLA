@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Browser tab icon: the same drawing on a navy square so it shows on light tabs -->
+  <rect width="64" height="64" rx="14" fill="#0a3a63"/>
+  <g fill="none" stroke-linecap="round" stroke-width="4.5">
+    <path d="M18 34a14 14 0 0 1 28 0M8 34h48" stroke="#ffffff"/>
+    <path d="M12 45q5-4 10 0t10 0t10 0t10 0" stroke="#8ff3fa"/>
+  </g>
+</svg>
