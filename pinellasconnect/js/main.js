@@ -524,13 +524,13 @@ function openEvent(id, opener) {
   }
 
   document.getElementById("dialog-content").innerHTML = `
-    <div class="dialog-tags"><span class="badge">${event.type}</span><span class="badge badge-demo">Sample event</span>${endedBadge}</div>
+    <div class="dialog-tags"><span class="badge">${event.type}</span><span class="badge badge-demo">Sample Event</span>${endedBadge}</div>
     <h2 id="dialog-title">${event.title}</h2>
     <p class="dialog-lead">${event.description}</p>
     <dl class="details-list">
       <div class="fact"><dt>Date</dt><dd>${date.full}</dd></div>
       <div class="fact"><dt>Time</dt><dd>${date.time} (Eastern Time)</dd></div>
-      <div class="fact"><dt>Hosted By</dt><dd>${event.organizer}</dd></div>
+      <div class="fact"><dt>Hosted by</dt><dd>${event.organizer}</dd></div>
       <div class="fact"><dt>Cost</dt><dd>${event.cost}</dd></div>
       <div class="fact fact-wide"><dt>Location</dt><dd>${event.location}<br><span class="muted">${event.city}, FL</span></dd></div>
     </dl>

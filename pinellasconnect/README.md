@@ -64,7 +64,7 @@ interactive map and online fonts.
 ## Project Structure
 
 ```text
-fbla-community-hub/
+pinellasconnect/
 ├── index.html
 ├── resources.html
 ├── map.html
@@ -120,7 +120,7 @@ following features:
 - Keyboard navigation
 - Visible keyboard focus indicators
 - Screen reader support
-- Reduced motion settings
+- Reduced-motion support
 - A list view as an alternative to the interactive map
 - Saved accessibility preferences
 
@@ -149,7 +149,7 @@ them can be found on the About page.
   Mudasir Zainuddin, Wikimedia Commons (CC BY-SA 4.0)
 - Hurricane Milton satellite image: NOAA and CSU/CIRA
 - Interactive map: Leaflet and OpenStreetMap
-- Fonts: Inter and Outfit
+- Fonts: Inter, Outfit, and Playfair Display
 - Design research: Nielsen Norman Group and WCAG 2.2
 - Emergency information: Pinellas County Emergency Management,
   National Hurricane Center, National Weather Service, FEMA,

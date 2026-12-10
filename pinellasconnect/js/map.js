@@ -133,7 +133,11 @@ function render() {
     return resource.locations.length === 0 && matchesCategory;
   });
   if (phoneOnly.length > 0) {
-    mapExtra.innerHTML = "Plus " + phoneOnly.length + " countywide services by phone. " +
+    let serviceWord = " countywide services";
+    if (phoneOnly.length === 1) {
+      serviceWord = " countywide service";
+    }
+    mapExtra.innerHTML = "Plus " + phoneOnly.length + serviceWord + " by phone. " +
       '<a href="resources.html">See All Resources</a>';
   } else {
     mapExtra.innerHTML = "";
