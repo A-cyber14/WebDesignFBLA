@@ -28,19 +28,21 @@ const cities = [
 ];
 
 // Resource categories. "icon" is a key in the ICONS object in main.js.
+// "color" is a Florida ocean color (coral, sand, sea glass...) used on the
+// category's icon, card edge, and map pin.
 const categories = [
-  { id: "food",           name: "Food", short: "Food",                 icon: "food",           color: "#E0761B" },
-  { id: "housing",        name: "Housing & Shelter", short: "Housing",    icon: "housing",        color: "#2F6FDB" },
-  { id: "health",         name: "Health & Mental Health", short: "Health", icon: "health",       color: "#D93A5B" },
-  { id: "jobs",           name: "Jobs & Careers", short: "Jobs",       icon: "jobs",           color: "#7A4FD6" },
-  { id: "education",      name: "Education", short: "Education",            icon: "education",      color: "#1D8A6F" },
-  { id: "seniors",        name: "Seniors", short: "Seniors",              icon: "seniors",        color: "#B8691E" },
-  { id: "transportation", name: "Transportation", short: "Transportation",       icon: "transportation", color: "#0A84A8" },
-  { id: "disability",     name: "Disability & Access", short: "Disability",  icon: "disability",     color: "#4C5FD5" },
-  { id: "family",         name: "Family & Childcare", short: "Family",   icon: "family",         color: "#C2448F" },
-  { id: "emergency",      name: "Emergency & Disaster", short: "Emergency", icon: "emergency",      color: "#C4281C" },
-  { id: "financial",      name: "Financial & Legal", short: "Money & Legal",    icon: "financial",      color: "#2E7D32" },
-  { id: "veterans",       name: "Veterans", short: "Veterans",             icon: "veterans",       color: "#34507A" }
+  { id: "food",           name: "Food", short: "Food",                 icon: "food",           color: "#ff9e8a" },
+  { id: "housing",        name: "Housing & Shelter", short: "Housing",    icon: "housing",        color: "#f6d38a" },
+  { id: "health",         name: "Health & Mental Health", short: "Health", icon: "health",       color: "#7ee8c4" },
+  { id: "jobs",           name: "Jobs & Careers", short: "Jobs",       icon: "jobs",           color: "#ffb870" },
+  { id: "education",      name: "Education", short: "Education",            icon: "education",      color: "#8ff3fa" },
+  { id: "seniors",        name: "Seniors", short: "Seniors",              icon: "seniors",        color: "#f9b8d0" },
+  { id: "transportation", name: "Transportation", short: "Transportation",       icon: "transportation", color: "#9cc9ff" },
+  { id: "disability",     name: "Disability & Access", short: "Disability",  icon: "disability",     color: "#c9b6ff" },
+  { id: "family",         name: "Family & Childcare", short: "Family",   icon: "family",         color: "#e9b0ff" },
+  { id: "emergency",      name: "Emergency & Disaster", short: "Emergency", icon: "emergency",      color: "#ff7b72" },
+  { id: "financial",      name: "Financial & Legal", short: "Money & Legal",    icon: "financial",      color: "#b5e88a" },
+  { id: "veterans",       name: "Veterans", short: "Veterans",             icon: "veterans",       color: "#e8dcc4" }
 ];
 
 /* ---------------------------------------------------------
@@ -55,6 +57,8 @@ const categories = [
    locations   [{ label, address, city, lat, lng }] (may be empty)
    phones      [{ label, number }]: the first is the main number
    hours, eligibility, cost
+   ages        which age groups it serves: "children" (under 12),
+               "teens" (12-17), "adults" (18-59), "seniors" (60+)
    free        true when the service is free
    --------------------------------------------------------- */
 const resources = [
@@ -70,6 +74,7 @@ const resources = [
     phones: [{ label: "Pantry line", number: "(727) 555-0101" }],
     hours: "Tue and Thu 9 a.m.–12 p.m.; Sat 9–11 a.m.",
     eligibility: "Anyone in need (bring a photo ID if you have one)",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -84,6 +89,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0102" }],
     hours: "Mon, Wed, and Fri 10 a.m.–2 p.m.",
     eligibility: "St. Petersburg residents",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -98,6 +104,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0103" }],
     hours: "Second and fourth Saturday, 8–10 a.m.",
     eligibility: "Anyone in need",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -112,6 +119,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0104" }],
     hours: "Thu 1–5 p.m.; seniors-only hour 1–2 p.m.",
     eligibility: "Palm Harbor and East Lake residents",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -125,6 +133,7 @@ const resources = [
     phones: [{ label: "Schedule line", number: "(727) 555-0105" }],
     hours: "Weekdays; the stop changes each week",
     eligibility: "Anyone in need",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -139,6 +148,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0106" }],
     hours: "Daily 11 a.m.–1 p.m.",
     eligibility: "Anyone",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -154,6 +164,7 @@ const resources = [
     phones: [{ label: "Intake", number: "(727) 555-0107" }],
     hours: "Mon–Fri 8:30 a.m.–4:30 p.m.",
     eligibility: "Pinellas residents with a past-due notice and low household income",
+    ages: ["adults", "seniors"],
     cost: "Free to apply",
     free: true
   },
@@ -167,6 +178,7 @@ const resources = [
     phones: [{ label: "Intake", number: "(727) 555-0108" }],
     hours: "Intake calls Mon–Fri 9 a.m.–5 p.m.",
     eligibility: "Families with children who have no safe place to stay",
+    ages: ["children", "teens", "adults"],
     cost: "Free",
     free: true
   },
@@ -182,6 +194,7 @@ const resources = [
     phones: [{ label: "Appointments", number: "(727) 555-0109" }],
     hours: "Mon–Fri 8 a.m.–6 p.m.",
     eligibility: "Anyone; uninsured patients welcome",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Sliding scale based on income",
     free: false
   },
@@ -196,6 +209,7 @@ const resources = [
     phones: [{ label: "Appointments", number: "(727) 555-0110" }],
     hours: "Mon–Thu 9 a.m.–8 p.m.; Fri 9 a.m.–5 p.m.",
     eligibility: "Ages 12 and up",
+    ages: ["teens", "adults", "seniors"],
     cost: "Sliding scale based on income",
     free: false
   },
@@ -211,6 +225,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0111" }],
     hours: "Mon–Fri 9 a.m.–4 p.m.",
     eligibility: "Job seekers ages 16 and up",
+    ages: ["teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -225,6 +240,7 @@ const resources = [
     phones: [{ label: "Enrollment", number: "(727) 555-0112" }],
     hours: "Mon–Thu 9 a.m.–8 p.m.",
     eligibility: "Adults 18 and up",
+    ages: ["adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -241,6 +257,7 @@ const resources = [
     phones: [{ label: "Front desk", number: "(727) 555-0113" }],
     hours: "Mon–Fri 8 a.m.–3 p.m.",
     eligibility: "Adults 60 and up",
+    ages: ["seniors"],
     cost: "Free; lunch donations welcome",
     free: true
   },
@@ -254,6 +271,7 @@ const resources = [
     phones: [{ label: "Booking", number: "(727) 555-0114" }],
     hours: "Booking line Mon–Fri 7 a.m.–5 p.m.",
     eligibility: "Seniors and people with disabilities who can't drive",
+    ages: ["adults", "seniors"],
     cost: "$2 per ride",
     free: false
   },
@@ -267,6 +285,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0115" }],
     hours: "Mon–Fri 9 a.m.–5 p.m.",
     eligibility: "People with disabilities and their families",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -282,6 +301,7 @@ const resources = [
     phones: [{ label: "Parent line", number: "(727) 555-0116" }],
     hours: "Mon–Fri 8 a.m.–5 p.m.",
     eligibility: "Working parents with children under 13 and low household income",
+    ages: ["children", "adults"],
     cost: "Free to apply",
     free: true
   },
@@ -295,6 +315,7 @@ const resources = [
     phones: [{ label: "Volunteer desk", number: "(727) 555-0117" }],
     hours: "Mon–Sat 9 a.m.–3 p.m.",
     eligibility: "Seniors and people who live alone",
+    ages: ["adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -308,6 +329,7 @@ const resources = [
     phones: [{ label: "Appointments", number: "(727) 555-0118" }],
     hours: "Tue and Thu 4–8 p.m.",
     eligibility: "Households with low or moderate income",
+    ages: ["adults", "seniors"],
     cost: "Free",
     free: true
   },
@@ -321,6 +343,7 @@ const resources = [
     phones: [{ label: "Main line", number: "(727) 555-0119" }],
     hours: "Mon–Fri 9 a.m.–4 p.m.",
     eligibility: "Veterans and their families",
+    ages: ["children", "teens", "adults", "seniors"],
     cost: "Free",
     free: true
   }

@@ -25,7 +25,7 @@ function addBaseTiles(map) {
 function pinIcon(category) {
   return L.divIcon({
     className: "",
-    html: '<div class="pin">' + icon(category.icon) + "</div>",
+    html: '<div class="pin" style="--cat: ' + category.color + '">' + icon(category.icon) + "</div>",
     iconSize: [34, 34],
     iconAnchor: [17, 34]
   });

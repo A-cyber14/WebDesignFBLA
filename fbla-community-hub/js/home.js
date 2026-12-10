@@ -6,7 +6,7 @@
 // 1. Category links (each one opens Resources filtered to that category)
 let categoryHTML = "";
 categories.forEach(function (category) {
-  categoryHTML += `<li><a class="need-link" href="resources.html?category=${category.id}">${icon(category.icon)}<span>${category.short}</span></a></li>`;
+  categoryHTML += `<li><a class="need-link" style="--cat: ${category.color}" href="resources.html?category=${category.id}">${icon(category.icon)}<span>${category.short}</span></a></li>`;
 });
 document.getElementById("category-grid").innerHTML = categoryHTML;
 

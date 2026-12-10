@@ -356,7 +356,7 @@ function createResourceCard(resource, headingTag) {
   });
 
   return `
-    <article class="resource">
+    <article class="resource" style="--cat: ${category.color}">
       <div class="resource-info">
         <p class="resource-meta">${icon(category.icon)}${category.short} · ${areaText(resource)}</p>
         <${headingTag} class="resource-title"><button class="details-button" type="button" data-id="${resource.id}">${resource.name}</button></${headingTag}>

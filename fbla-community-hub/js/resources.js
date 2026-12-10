@@ -11,6 +11,23 @@ const categorySelect = document.getElementById("category");
 const citySelect = document.getElementById("city");
 const freeCheckbox = document.getElementById("free-only");
 const countywideCheckbox = document.getElementById("countywide-only");
+const ageSelect = document.getElementById("age");
+const weekendCheckbox = document.getElementById("weekend-only");
+const inPersonCheckbox = document.getElementById("in-person-only");
+
+// Names shown on the active filter buttons
+const ageNames = {
+  children: "Children",
+  teens: "Teens",
+  adults: "Adults",
+  seniors: "Seniors"
+};
+
+// A place is open on weekends if its hours mention Saturday, Sunday, or "Daily"
+function opensOnWeekends(resource) {
+  const hours = resource.hours;
+  return hours.includes("Sat") || hours.includes("Sun") || hours.includes("Daily");
+}
 const resultsList = document.getElementById("results");
 const resultsCount = document.getElementById("results-count");
 const resultsNote = document.getElementById("results-note");
@@ -50,6 +67,16 @@ function matchesFilters(resource) {
     return false;
   }
   if (countywideCheckbox.checked && resource.area !== "countywide") {
+    return false;
+  }
+  if (ageSelect.value !== "all" && !resource.ages.includes(ageSelect.value)) {
+    return false;
+  }
+  if (weekendCheckbox.checked && !opensOnWeekends(resource)) {
+    return false;
+  }
+  // Some services only help by phone, so they have no locations
+  if (inPersonCheckbox.checked && resource.locations.length === 0) {
     return false;
   }
   return true;
@@ -111,11 +138,20 @@ function showActiveFilters() {
   if (citySelect.value !== "all") {
     active.push(["city", citySelect.value]);
   }
+  if (ageSelect.value !== "all") {
+    active.push(["age", ageNames[ageSelect.value]]);
+  }
   if (freeCheckbox.checked) {
-    active.push(["free", "Free Only"]);
+    active.push(["free", "Free"]);
   }
   if (countywideCheckbox.checked) {
-    active.push(["countywide", "Serves All of Pinellas"]);
+    active.push(["countywide", "Countywide"]);
+  }
+  if (weekendCheckbox.checked) {
+    active.push(["weekend", "Open Weekends"]);
+  }
+  if (inPersonCheckbox.checked) {
+    active.push(["inperson", "Walk-In Location"]);
   }
 
   let html = "";
@@ -131,6 +167,12 @@ function showActiveFilters() {
     moreCount++;
   }
   if (countywideCheckbox.checked) {
+    moreCount++;
+  }
+  if (weekendCheckbox.checked) {
+    moreCount++;
+  }
+  if (inPersonCheckbox.checked) {
     moreCount++;
   }
   if (moreCount > 0) {
@@ -158,6 +200,12 @@ activeList.addEventListener("click", function (event) {
     freeCheckbox.checked = false;
   } else if (which === "countywide") {
     countywideCheckbox.checked = false;
+  } else if (which === "age") {
+    ageSelect.value = "all";
+  } else if (which === "weekend") {
+    weekendCheckbox.checked = false;
+  } else if (which === "inperson") {
+    inPersonCheckbox.checked = false;
   }
   showResults();
 
@@ -223,7 +271,7 @@ form.addEventListener("submit", function (event) {
   event.preventDefault();
 });
 
-// Category, city, and the checkboxes
+// Category, city, age, and the checkboxes
 form.addEventListener("change", function (event) {
   if (event.target === searchInput) {
     return;
