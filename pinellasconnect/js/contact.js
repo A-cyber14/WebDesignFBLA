@@ -1,14 +1,14 @@
 /* =========================================================
    contact.js
-   Checks the contact form. The site has no server, so the
-   message isn't actually sent anywhere.
+   This checks the contact form. We don't have a server, so the
+   message doesn't actually get sent anywhere.
    ========================================================= */
 
-// The form and the thank-you box that replaces it
+// The form, and the thank-you box that shows up after
 const form = document.getElementById("contact-form");
 const successBox = document.getElementById("form-success");
 
-// Shows an error message under a field, or clears it if message is ""
+// Puts an error message under a field. If the message is "", it clears it instead.
 function setError(fieldId, message) {
   const field = document.getElementById(fieldId);
   document.getElementById(fieldId + "-error").textContent = message;
@@ -20,24 +20,24 @@ function setError(fieldId, message) {
   }
 }
 
-// A simple email check: needs an "@" with a "." somewhere after it
+// A basic email check: it needs an "@" and then a "." somewhere after that
 function looksLikeEmail(email) {
   const at = email.indexOf("@");
   const dot = email.lastIndexOf(".");
   return at > 0 && dot > at + 1 && dot < email.length - 1 && !email.includes(" ");
 }
 
-// Checks every field when the Send button is pressed
+// When someone presses Send, check every field
 form.addEventListener("submit", function (event) {
-  event.preventDefault(); // stop the page from reloading
+  event.preventDefault(); // keeps the page from reloading
 
-  // What the person typed, without extra spaces
+  // Grab what the person typed (trim() takes off extra spaces)
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const topic = document.getElementById("topic").value;
   const message = document.getElementById("message").value.trim();
 
-  // Check each field. Any problem shows a message and sets valid to false.
+  // Check each field one by one. If something's wrong, show a message and set valid to false.
   let valid = true;
 
   if (name === "") {
@@ -69,12 +69,12 @@ form.addEventListener("submit", function (event) {
   }
 
   if (!valid) {
-    // Move keyboard focus to the first field with a problem
+    // Jump to the first field that has a problem so it's easy to fix
     form.querySelector("[aria-invalid='true']").focus();
     return;
   }
 
-  // Everything looks good, so show the thank-you message
+  // Everything checks out, so show the thank-you message
   trackEvent("feedbackSent");
   form.hidden = true;
   document.getElementById("success-name").textContent = name;
@@ -82,7 +82,7 @@ form.addEventListener("submit", function (event) {
   successBox.focus();
 });
 
-// "Start over" button
+// The "Start Over" button clears the form so you can send another one
 document.getElementById("send-another").addEventListener("click", function () {
   form.reset();
   form.hidden = false;

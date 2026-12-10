@@ -1,16 +1,16 @@
 /* =========================================================
    main.js
-   Code shared by every page. It loads after data.js and
-   before each page's own script.
+   Code that every page uses. It loads after data.js and
+   before each page's own file.
    ========================================================= */
 
-// Lets the CSS know JavaScript is running
+// Tells the CSS that JavaScript is working
 document.documentElement.classList.add("js");
 
 
 /* ---------- 1. Saving to the browser ---------- */
-// localStorage can be turned off in some browsers, so we use
-// try/catch. If it fails, the site still works but won't remember.
+// Some browsers turn off localStorage, so we wrap it in try/catch.
+// If it doesn't work, the site still runs, it just won't remember anything.
 function storageGet(key, fallback) {
   try {
     const value = localStorage.getItem(key);
@@ -23,18 +23,18 @@ function storageGet(key, fallback) {
   }
 }
 
-// Saves a value (as text) under a name, like "favorites"
+// Saves something under a name, like "favorites" (it gets turned into text first)
 function storageSet(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    // Storage is off, so we just skip saving.
+    // Storage is off, so we just don't save.
   }
 }
 
 
 /* ---------- 2. Icons ---------- */
-// Simple line icons drawn for this site
+// Simple line icons we drew for this site
 const ICONS = {
   food: '<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',
   housing: '<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
@@ -57,13 +57,13 @@ const ICONS = {
   close: '<path d="M6 6l12 12M18 6 6 18"/>'
 };
 
-// Returns the HTML for one icon
+// Gives back the HTML for one icon
 function icon(name) {
   return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>';
 }
 
-// Fills in every <span data-icon="name"></span> in the HTML
+// Finds every <span data-icon="name"></span> in the HTML and puts the icon in it
 function fillStaticIcons() {
   document.querySelectorAll("[data-icon]").forEach(function (element) {
     element.innerHTML = icon(element.dataset.icon);
@@ -72,7 +72,8 @@ function fillStaticIcons() {
 
 
 /* ---------- 3. Small helpers ---------- */
-// Makes text safe to put inside HTML (used for anything a user typed)
+// Makes text safe to put in the HTML. We use this on anything a user types
+// so it can't mess up the page.
 function escapeHTML(text) {
   return String(text)
     .replace(/&/g, "&amp;")
@@ -81,13 +82,13 @@ function escapeHTML(text) {
     .replace(/"/g, "&quot;");
 }
 
-// "(727) 555-0101" becomes "tel:7275550101"
+// Turns "(727) 555-0101" into "tel:7275550101" so tapping it calls the number
 function telHref(number) {
   return "tel:" + number.replace(/[^0-9]/g, "");
 }
 
 
-// Shows a short message at the bottom of the screen, like "Saved ...".
+// Pops up a short message at the bottom of the screen, like "Saved ...".
 // It has role="status", so screen readers read it out loud too.
 let toastTimer = null;
 
@@ -111,9 +112,9 @@ function announce(message, linkHTML) {
 
 
 /* ---------- 4. Menu, accessibility panel, current page ---------- */
-// The menu drawer and the accessibility panel are <dialog> elements.
-// The browser keeps keyboard focus inside them and closes them with Escape.
-// When one closes, we move focus back to the button that opened it.
+// The menu and the accessibility panel are both <dialog> elements.
+// The browser keeps keyboard focus inside them, and Escape closes them.
+// When one closes, we put focus back on the button that opened it.
 function setupPanel(buttonId, dialogId) {
   const button = document.getElementById(buttonId);
   const dialog = document.getElementById(dialogId);
@@ -131,7 +132,7 @@ function setupPanel(buttonId, dialogId) {
     button.focus();
   });
 
-  // Close when clicking the dark area outside, or any "close" button inside
+  // Close it if you click the dark area outside it, or any "close" button inside
   dialog.addEventListener("click", function (event) {
     if (event.target === dialog || event.target.closest("[data-close-dialog]")) {
       dialog.close();
@@ -139,10 +140,10 @@ function setupPanel(buttonId, dialogId) {
   });
 }
 
-// Each accessibility setting is a class on the <html> tag
+// Each accessibility setting is just a class we add to the <html> tag
 const A11Y_SETTINGS = ["large-text", "high-contrast", "reading-highlight", "reading-spacing"];
 
-// Turns each setting on or off, and checks its box to match
+// Turns each setting on or off, and makes its checkbox match
 function applyA11ySettings(settings) {
   A11Y_SETTINGS.forEach(function (name) {
     const isOn = settings[name] === true;
@@ -155,7 +156,7 @@ function applyA11ySettings(settings) {
   });
 }
 
-// Loads the saved settings, then saves them again each time a box changes
+// Load the settings someone saved before, and save them again whenever a box changes
 function setupA11yPanel() {
   applyA11ySettings(storageGet("a11yPrefs", {}));
 
@@ -168,7 +169,7 @@ function setupA11yPanel() {
     });
   });
 
-  // The Reset button turns every setting back off
+  // The Reset button turns all the settings back off
   const resetButton = document.getElementById("a11y-reset");
   if (resetButton) {
     resetButton.addEventListener("click", function () {
@@ -179,7 +180,7 @@ function setupA11yPanel() {
   }
 }
 
-// Marks the link for the page you are on (the CSS highlights it)
+// Marks the link for the page you're on, so the CSS can highlight it
 function markCurrentPage() {
   const page = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav-links a, .saved-link, #menu-drawer a").forEach(function (link) {
@@ -191,24 +192,24 @@ function markCurrentPage() {
 
 
 /* ---------- 5. Saved resources ---------- */
-// Saved resources are stored as a list of ids, like ["harbor-table-pantry"]
+// Saved resources are kept as a list of ids, like ["harbor-table-pantry"]
 function getFavorites() {
   const saved = storageGet("favorites", []);
   if (!Array.isArray(saved)) {
     return [];
   }
-  // Skip ids that no longer exist in data.js
+  // Skip any ids that aren't in data.js anymore
   return saved.filter(function (id) {
     return getResource(id) !== undefined;
   });
 }
 
-// True if this resource is on the saved list
+// Checks if a resource is already saved
 function isFavorite(id) {
   return getFavorites().includes(id);
 }
 
-// Saves the resource, or removes it if it's already saved
+// Saves the resource, or unsaves it if it was already saved
 function toggleFavorite(id) {
   let favorites = getFavorites();
   if (favorites.includes(id)) {
@@ -223,7 +224,7 @@ function toggleFavorite(id) {
   updateSavedCount();
 }
 
-// The little number next to "Saved" in the header
+// Updates the little number next to "Saved" in the header
 function updateSavedCount() {
   const badge = document.getElementById("saved-count");
   if (!badge) {
@@ -236,16 +237,16 @@ function updateSavedCount() {
 
 
 /* ---------- 6. Success metrics ---------- */
-// Counts actions in this browser (shown on the About page).
-// A real site would use an analytics tool instead.
+// Counts things people do, like searches (the About page shows these).
+// It only counts in this browser. A real site would use an analytics tool.
 function trackEvent(name) {
   const metrics = storageGet("metrics", {});
   metrics[name] = (metrics[name] || 0) + 1;
   storageSet("metrics", metrics);
 }
 
-// "Time to resource": seconds from opening the site to the first
-// time someone opens a resource's details.
+// "Time to resource": how many seconds it takes from opening the site
+// to opening a resource's details for the first time.
 function recordTimeToResource() {
   try {
     if (sessionStorage.getItem("resourceFound")) {
@@ -260,22 +261,22 @@ function recordTimeToResource() {
     metrics.timeToResource = (metrics.timeToResource || []).concat(seconds);
     storageSet("metrics", metrics);
   } catch (error) {
-    // Storage is off, so we skip this measurement.
+    // Storage is off, so we just skip this.
   }
 }
 
-// Remember when this visit started (sessionStorage clears when the tab closes)
+// Remember when this visit started (sessionStorage gets cleared when you close the tab)
 try {
   if (!sessionStorage.getItem("sessionStart")) {
     sessionStorage.setItem("sessionStart", String(Date.now()));
   }
 } catch (error) {
-  // Storage is off.
+  // Storage is off, so there's nothing to do.
 }
 
 
 /* ---------- 7. Looking things up in data.js ---------- */
-// Find a category or a resource by its id
+// These find a category or a resource using its id
 function getCategory(categoryId) {
   return categories.find(function (category) {
     return category.id === categoryId;
@@ -288,7 +289,7 @@ function getResource(id) {
   });
 }
 
-// A resource shows up for a city if it serves the whole county
+// A resource counts for a city if it helps the whole county
 // or has a location in that city.
 function servesCity(resource, city) {
   if (city === "all" || resource.area === "countywide") {
@@ -299,7 +300,7 @@ function servesCity(resource, city) {
   });
 }
 
-// Every location that has map coordinates
+// Makes one list of every location, so we can put them on a map
 function allLocations() {
   const list = [];
   resources.forEach(function (resource) {
@@ -310,12 +311,12 @@ function allLocations() {
   return list;
 }
 
-// An event is in the past once its end time has gone by
+// An event is in the past once its end time has passed
 function isPastEvent(event) {
   return new Date(event.end) <= new Date();
 }
 
-// Events that haven't ended yet, soonest first
+// Events that aren't over yet, with the soonest first
 function upcomingEvents() {
   return events
     .filter(function (event) {
@@ -328,7 +329,7 @@ function upcomingEvents() {
 
 
 /* ---------- 8. Building the HTML for resources and events ---------- */
-// "All of Pinellas", or the city names where it has locations
+// Says "All of Pinellas", or lists the cities where it has locations
 function areaText(resource) {
   if (resource.area === "countywide") {
     return "All of Pinellas";
@@ -342,7 +343,7 @@ function areaText(resource) {
   return cityNames.join(", ");
 }
 
-// The label a screen reader hears depends on whether it's saved
+// What a screen reader says for the button changes depending on if it's saved
 function saveLabel(resource, saved) {
   if (saved) {
     return "Remove " + resource.name + " from saved resources";
@@ -350,14 +351,14 @@ function saveLabel(resource, saved) {
   return "Save " + resource.name;
 }
 
-// The bookmark button that saves a resource
+// Makes the bookmark button that saves a resource
 function saveButton(resource) {
   const saved = isFavorite(resource.id);
   return `<button class="save-button" type="button" data-id="${resource.id}" aria-pressed="${saved}" aria-label="${saveLabel(resource, saved)}">${icon("bookmark")}</button>`;
 }
 
-// One row in a list of resources. The name is the button that opens
-// the details. headingTag is "h2" or "h3" so the page's headings stay in order.
+// Makes one resource card. Clicking the name opens the details.
+// headingTag is "h2" or "h3" so the headings on the page stay in order.
 function createResourceCard(resource, headingTag) {
   const category = getCategory(resource.categories[0]);
   const phoneNumbers = resource.phones.map(function (phone) {
@@ -383,7 +384,7 @@ function createResourceCard(resource, headingTag) {
     </article>`;
 }
 
-// Turns "9:00 AM" into "9 a.m." so event times match listing hours
+// Changes "9:00 AM" into "9 a.m." so event times look the same as the listing hours
 function shortTime(date) {
   return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })
     .replace(":00", "")
@@ -391,7 +392,7 @@ function shortTime(date) {
     .replace("PM", "p.m.");
 }
 
-// The pieces of an event's date that we show on the page
+// Splits an event's date into the parts we show (month, day, full date, and time)
 function eventDateParts(event) {
   const start = new Date(event.start);
   const end = new Date(event.end);
@@ -403,8 +404,8 @@ function eventDateParts(event) {
   };
 }
 
-// One row on the Events page. The title is a button that stretches
-// over the whole row, so clicking anywhere on the row opens the details.
+// Makes one row on the Events page. The title is a button that covers
+// the whole row, so you can click anywhere on it to open the details.
 function createEventCard(event) {
   const date = eventDateParts(event);
   const past = isPastEvent(event);
@@ -433,7 +434,7 @@ function createEventCard(event) {
     </article>`;
 }
 
-// Shown when there are no upcoming events
+// The message we show when there aren't any upcoming events
 function eventsEmptyState() {
   return `
     <div class="empty-state">
@@ -445,8 +446,8 @@ function eventsEmptyState() {
 
 
 /* ---------- 9. The details pop-up ---------- */
-// We remember which button opened the pop-up so we can move
-// keyboard focus back to it when the pop-up closes.
+// We remember which button opened the pop-up so that when it closes,
+// keyboard focus goes right back to that button.
 let detailsOpener = null;
 
 function showDetailsDialog(opener) {
@@ -454,11 +455,11 @@ function showDetailsDialog(opener) {
   document.getElementById("details-dialog").showModal();
 }
 
-// Details for one resource
+// Shows the details pop-up for a resource
 function openDetails(id, opener) {
   const resource = getResource(id);
 
-  // Build each part of the pop-up first, then put it all together below
+  // Make each part of the pop-up first, then put it all together at the end
   const categoryBadges = resource.categories.map(function (categoryId) {
     return `<span class="badge">${getCategory(categoryId).short}</span>`;
   }).join("");
@@ -467,7 +468,7 @@ function openDetails(id, opener) {
     return `<li><a href="${telHref(phone.number)}">${phone.number}</a> <span class="muted">· ${phone.label}</span></li>`;
   }).join("");
 
-  // Some services only help by phone, so they have no locations
+  // Some places only help over the phone, so they don't have a location
   let locations = "<li>No walk-in location. Contact them by phone.</li>";
   if (resource.locations.length > 0) {
     locations = resource.locations.map(function (location) {
@@ -475,7 +476,7 @@ function openDetails(id, opener) {
     }).join("");
   }
 
-  // Countywide or local, plus any extra note about who it serves
+  // Says if it's countywide or local, plus any extra note about who it helps
   let serviceArea = "Local area";
   if (resource.area === "countywide") {
     serviceArea = "All of Pinellas County";
@@ -509,14 +510,14 @@ function openDetails(id, opener) {
   recordTimeToResource();
 }
 
-// Details for one event
+// Shows the details pop-up for an event
 function openEvent(id, opener) {
   const event = events.find(function (e) {
     return e.id === id;
   });
   const date = eventDateParts(event);
 
-  // Past events get a note at the top
+  // If the event is over, add a note at the top saying so
   let endedBadge = "";
   if (isPastEvent(event)) {
     endedBadge = '<span class="badge">This Event Has Ended</span>';
@@ -540,7 +541,7 @@ function openEvent(id, opener) {
   showDetailsDialog(opener);
 }
 
-// Sets up the pop-up's close button, focus, and "Was this helpful?" buttons
+// Gets the pop-up ready: the close button, keyboard focus, and the "Was this helpful?" buttons
 function setupDialog() {
   const dialog = document.getElementById("details-dialog");
   if (!dialog) {
@@ -551,7 +552,7 @@ function setupDialog() {
     dialog.close();
   });
 
-  // Put keyboard focus back where it was
+  // Put keyboard focus back where it was before
   dialog.addEventListener("close", function () {
     if (detailsOpener && document.contains(detailsOpener)) {
       detailsOpener.focus();
@@ -559,12 +560,12 @@ function setupDialog() {
   });
 
   dialog.addEventListener("click", function (event) {
-    // Clicking the dark area outside closes the pop-up
+    // Clicking the dark area around the pop-up closes it
     if (event.target === dialog) {
       dialog.close();
     }
 
-    // "Was this helpful?" buttons
+    // The "Was this helpful?" buttons
     const answer = event.target.closest("[data-helpful]");
     if (answer) {
       if (answer.dataset.helpful === "yes") {
@@ -579,41 +580,41 @@ function setupDialog() {
 
 
 /* ---------- 10. Buttons inside lists ---------- */
-// Resource and event rows are added by JavaScript, so we listen for
-// clicks on the whole page and check what was clicked.
+// The resource and event rows get added by JavaScript after the page
+// loads, so we listen for clicks on the whole page and check what got clicked.
 document.addEventListener("click", function (event) {
-  // Count taps on phone numbers (for the About page numbers)
+  // Count every time someone taps a phone number (for the About page)
   if (event.target.closest("a[href^='tel:']")) {
     trackEvent("phoneTaps");
   }
 
-  // "View Details" or a resource name opens the resource pop-up
+  // Clicking "View Details" or a resource's name opens its pop-up
   const detailsButton = event.target.closest(".details-button");
   if (detailsButton) {
     openDetails(detailsButton.dataset.id, detailsButton);
   }
 
-  // An event row opens the event pop-up
+  // Clicking an event opens its pop-up
   const eventButton = event.target.closest(".event-open");
   if (eventButton) {
     openEvent(eventButton.dataset.event, eventButton);
   }
 
-  // A bookmark button saves or unsaves the resource
+  // Clicking a bookmark button saves or unsaves the resource
   const clickedSave = event.target.closest(".save-button");
   if (clickedSave) {
     const id = clickedSave.dataset.id;
     toggleFavorite(id);
     const saved = isFavorite(id);
 
-    // Update every save button for this resource (the row and the pop-up)
+    // Update every save button for this resource (on the card and in the pop-up)
     const resource = getResource(id);
     document.querySelectorAll('.save-button[data-id="' + id + '"]').forEach(function (button) {
       button.setAttribute("aria-pressed", saved);
       button.setAttribute("aria-label", saveLabel(resource, saved));
     });
 
-    // Show a short message at the bottom of the screen
+    // Pop up a short message at the bottom of the screen
     const name = resource.name;
     if (saved) {
       announce("Saved " + name + ". ", '<a href="saved.html">View Saved</a>');
@@ -621,7 +622,7 @@ document.addEventListener("click", function (event) {
       announce("Removed " + name + ".");
     }
 
-    // The Saved page defines this function so it can redraw its list
+    // The Saved page has this function so it can update its list
     if (typeof onFavoritesChanged === "function") {
       onFavoritesChanged();
     }
@@ -630,7 +631,7 @@ document.addEventListener("click", function (event) {
 
 
 /* ---------- 11. Filling in dropdown menus ---------- */
-// Any <select data-fill="cities"> or <select data-fill="categories">
+// Adds the options to any <select data-fill="cities"> or <select data-fill="categories">
 function fillSelects() {
   document.querySelectorAll("select[data-fill='cities']").forEach(function (select) {
     cities.forEach(function (city) {
@@ -647,7 +648,7 @@ function fillSelects() {
 
 
 /* ---------- 12. Run everything ---------- */
-// Set up the parts every page shares
+// Get everything ready that every page uses
 fillStaticIcons();
 fillSelects();
 setupPanel("menu-button", "menu-drawer");
@@ -657,7 +658,7 @@ markCurrentPage();
 setupDialog();
 updateSavedCount();
 
-// Put this year in the footer's copyright line
+// Put the current year in the copyright line in the footer
 document.querySelectorAll(".js-year").forEach(function (element) {
   element.textContent = new Date().getFullYear();
 });

@@ -1,62 +1,39 @@
-/* =========================================================
-   Pinellas Connect styles
-   One stylesheet for all eight pages.
-
-   Sections:
-   1. Colors and sizes        9. Map page
-   2. Basics                 10. Events page
-   3. Layout                 11. Emergency page
-   4. Header and menu        12. About and Contact
-   5. Buttons and forms      13. Details pop-up
-   6. Home page              14. Accessibility panel
-   7. Resource list          15. Footer and messages
-   8. Resources page         16. Animations, phones, print
-                             17. Extra pieces
-                             18. Photo background and glass panel
-                             19. Ocean look
-                             20. Category colors and waves
-   ========================================================= */
-
-
-/* ---------- 1. Colors and sizes ---------- */
-/* Ocean colors: deep blue, aqua links, coral buttons.
-   (Section 20 switches the content area to dark text on white.) */
+/* All the colors we use on the site */
 :root {
   --white: #ffffff;
-  --abyss: #072b4b;          /* deep blue, for the footer */
+  --abyss: #072b4b;          /* deep blue, used for the footer */
   --navy: #0a3a63;           /* ocean blue */
-  --surface: #1d5a87;        /* cards, boxes, and pop-ups */
-  --gray: #276a9a;           /* hover color on dark boxes */
-  --ink: #eef8fc;            /* main text (light, on dark) */
-  --ink-2: #e2eef5;          /* paragraph text */
-  --muted: #cfe3ee;          /* smaller text */
+  --surface: #1d5a87;        /* for cards, boxes, and pop-ups */
+  --gray: #276a9a;           /* color when you hover over dark boxes */
+  --ink: #eef8fc;            /* main text (light, since it sits on dark) */
+  --ink-2: #e2eef5;          /* regular paragraph text */
+  --muted: #cfe3ee;          /* smaller, less important text */
   --line: rgba(190, 230, 245, 0.28);
-  --blue: #8ff3fa;           /* aqua links and selected items */
+  --blue: #8ff3fa;           /* aqua for links and things that are picked */
   --blue-dark: #c2f9fc;
   --blue-light: rgba(143, 243, 250, 0.16);
-  --glass: rgba(29, 90, 135, 0.6);  /* frosted panel, a bright sea blue */
+  --glass: rgba(29, 90, 135, 0.6);  /* the frosted panel, a bright sea blue */
   --glass-solid: #1a5480;
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px rgba(0, 0, 0, 0.25);
-  --orange: #ff8a7a;         /* coral for main buttons */
+  --orange: #ff8a7a;         /* coral for the main buttons */
   --orange-text: #2b0904;
-  --red: #ff7b72;            /* bright coral red, easy to read on dark */
+  --red: #ff7b72;            /* bright coral red that's easy to read on dark */
   --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   --big-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
 
-/* ---------- 2. Basics ---------- */
 * {
   box-sizing: border-box;
 }
 
-/* Page-wide text settings */
+/* Text settings for the whole page */
 html {
   scroll-behavior: smooth;
 }
 
-/* "Larger text" setting in the accessibility panel */
+/* The "Larger text" setting in the accessibility panel */
 html.large-text {
   font-size: 118.75%;
 }
@@ -69,7 +46,7 @@ body {
   color: var(--ink);
 }
 
-/* Pictures never get wider than their box */
+/* Pictures can't get wider than the box they're in */
 img,
 svg {
   display: block;
@@ -113,7 +90,7 @@ p {
   margin: 0;
 }
 
-/* Lists have no bullets unless a page adds them */
+/* Lists don't get bullets unless a page adds them */
 ul,
 ol {
   margin: 0;
@@ -121,7 +98,7 @@ ol {
   list-style: none;
 }
 
-/* Buttons use the same font as the page */
+/* Buttons use the same font as the rest of the page */
 button,
 input,
 select,
@@ -134,18 +111,18 @@ button {
   cursor: pointer;
 }
 
-/* Clear outline when using the keyboard */
+/* A clear outline so keyboard users can see where they are */
 :focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 
-/* Make sure anything marked hidden really stays hidden */
+/* Anything marked hidden should actually stay hidden */
 [hidden] {
   display: none !important;
 }
 
-/* Leave room above anything we scroll to, so the sticky header doesn't cover it */
+/* Leave some room when we scroll to something so the sticky header doesn't cover it */
 [id],
 a,
 button,
@@ -156,7 +133,7 @@ summary {
   scroll-margin-bottom: 90px;
 }
 
-/* Icons are the same size as the text next to them */
+/* Icons are the same size as the text beside them */
 .icon {
   width: 1.25em;
   height: 1.25em;
@@ -167,7 +144,7 @@ summary {
   color: var(--muted);
 }
 
-/* Hidden on screen but still read by screen readers */
+/* You can't see it, but screen readers still read it */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -177,7 +154,7 @@ summary {
   white-space: nowrap;
 }
 
-/* "Skip to main content" link: hidden until a keyboard user presses Tab */
+/* The "Skip to main content" link stays hidden until a keyboard user presses Tab */
 .skip-link {
   position: absolute;
   left: 16px;
@@ -234,7 +211,7 @@ summary {
 }
 
 
-/* Header: logo, page links, and the Saved and More buttons */
+/* The header: logo, page links, and the Saved and More buttons */
 .site-header {
   position: sticky;
   top: 0;
@@ -247,7 +224,7 @@ summary {
   height: 56px;
 }
 
-/* Logo */
+/* The logo */
 .logo {
   display: flex;
   align-items: center;
@@ -261,7 +238,7 @@ summary {
   height: 40px;
 }
 
-/* "Pinellas" in the title font, with "CONNECT" small and spaced out under it */
+/* "Pinellas" in the title font, with a small, spaced-out "CONNECT" under it */
 .logo-name {
   font-family: "Playfair Display", Georgia, serif;
   font-size: 1.35rem;
@@ -283,7 +260,7 @@ summary {
   text-decoration: none;
 }
 
-/* Main page links, centered in the header */
+/* The main page links, centered in the header */
 .nav-links {
   position: absolute;
   left: 50%;
@@ -292,7 +269,7 @@ summary {
   gap: 32px;
 }
 
-/* Page links in the header */
+/* Each link in the header */
 .nav-links a {
   padding: 6px 0;
   font-size: 0.9rem;
@@ -309,7 +286,7 @@ summary {
   align-items: center;
 }
 
-/* Round buttons that only show an icon */
+/* Round buttons that just have an icon */
 .icon-button {
   display: flex;
   align-items: center;
@@ -326,7 +303,7 @@ summary {
   background: var(--gray);
 }
 
-/* "Saved" link and the number badge next to it */
+/* The "Saved" link and the little number next to it */
 .saved-link {
   display: flex;
   align-items: center;
@@ -352,19 +329,19 @@ summary {
   text-align: center;
 }
 
-/* The menu drawer and the pop-ups all use <dialog> */
+/* The menu and the pop-ups all use <dialog> */
 dialog {
   padding: 0;
   border: 0;
   color: var(--ink);
 }
 
-/* A dark see-through layer behind every pop-up. The pop-up itself is solid. */
+/* A dark see-through layer goes behind every pop-up (the pop-up itself is solid) */
 dialog::backdrop {
   background: rgba(13, 36, 64, 0.6);
 }
 
-/* The menu drawer that slides in from the side */
+/* The menu that slides in from the side */
 .drawer {
   width: 380px;
   max-width: 90%;
@@ -423,7 +400,7 @@ dialog::backdrop {
   transition: background 0.2s;
 }
 
-/* Button sizes and hover */
+/* Button sizes and what they do on hover */
 .button:hover {
   text-decoration: none;
 }
@@ -481,12 +458,12 @@ textarea {
   background: var(--white);
 }
 
-/* Text boxes with several lines can't be fully round */
+/* Big text boxes with lots of lines can't be fully round */
 textarea {
   border-radius: 24px;
 }
 
-/* Rounded dropdowns with our own arrow (the default arrow looks different in every browser) */
+/* Rounded dropdowns with our own arrow (the normal arrow looks different in every browser) */
 select {
   appearance: none;
   padding-right: 44px;
@@ -509,7 +486,7 @@ textarea[aria-invalid="true"] {
   border-color: var(--red);
 }
 
-/* Spacing for each form field and its error message */
+/* Space for each form field and its error message */
 .field {
   margin-bottom: 20px;
 }
@@ -520,7 +497,7 @@ textarea[aria-invalid="true"] {
   font-size: 0.9rem;
 }
 
-/* Checkbox with its label */
+/* A checkbox and its label */
 .check {
   margin: 0;
   padding: 8px 0;
@@ -546,7 +523,7 @@ textarea[aria-invalid="true"] {
   background: var(--white);
 }
 
-/* Search bar: the icon and text box inside it */
+/* The icon and text box inside the search bar */
 .search-bar:focus-within {
   border-color: var(--blue);
 }
@@ -564,12 +541,12 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 5. Home page ---------- */
-/* The hero sits on the shared background photo (see section 17) */
+/* The hero sits on top of the background photo (see section 17) */
 .hero {
   color: var(--white);
 }
 
-/* Home hero: the big title and search box */
+/* Home hero: the big title and the search box */
 .hero-content {
   position: relative;
   width: 100%;
@@ -596,12 +573,12 @@ textarea[aria-invalid="true"] {
   text-decoration: underline;
 }
 
-/* Photo credit in the corner of the hero */
+/* The photo credit in the corner of the hero */
 .hero-credit {
   position: absolute;
 }
 
-/* "Browse by need": category links separated by thin lines */
+/* "Browse by Need": the category links, with thin lines between them */
 .need-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -609,7 +586,6 @@ textarea[aria-invalid="true"] {
   border-top: 1px solid var(--line);
 }
 
-/* Home "Browse by Need" category links */
 .need-link {
   display: flex;
   align-items: center;
@@ -619,7 +595,7 @@ textarea[aria-invalid="true"] {
   font-weight: 600;
 }
 
-/* Let long names like "Transportation" wrap instead of pushing the page wider */
+/* Long names like "Transportation" wrap to the next line instead of making the page wider */
 .need-grid li,
 .row > * {
   min-width: 0;
@@ -648,17 +624,16 @@ textarea[aria-invalid="true"] {
 }
 
 /* Two columns: heading on the left, list on the right */
-/* Dark navy box with the map preview */
+/* The dark navy box with the little map in it */
 .tile-dark {
   display: grid;
   grid-template-columns: 5fr 7fr;
   overflow: hidden;
-  isolation: isolate;       /* keeps the map under the sticky header */
+  isolation: isolate;       /* keeps the map from covering the sticky header */
   border-radius: 20px;
   color: var(--white);
 }
 
-/* Home map tile: the dark box with the small map */
 .tile-dark h2 {
   color: var(--white);
 }
@@ -691,7 +666,7 @@ textarea[aria-invalid="true"] {
   left: 0;
 }
 
-/* "Need help now?" with big phone numbers */
+/* "Need Help Now?" with the big phone numbers */
 .urgent-band {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -699,7 +674,6 @@ textarea[aria-invalid="true"] {
   align-items: center;
 }
 
-/* Home "Need Help Now?" box with the 911, 988, and 211 numbers */
 .urgent-band .lead {
   margin-top: 12px;
 }
@@ -738,7 +712,7 @@ textarea[aria-invalid="true"] {
   color: var(--red);
 }
 
-/* Buttons under the help numbers */
+/* The buttons under the help numbers */
 .urgent-actions {
   display: flex;
   flex-wrap: wrap;
@@ -785,7 +759,7 @@ textarea[aria-invalid="true"] {
   gap: 6px;
 }
 
-/* Bookmark (save) button */
+/* The bookmark (save) button */
 .save-button {
   display: flex;
   align-items: center;
@@ -833,7 +807,7 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 7. Resources page ---------- */
-/* Search across the top, filters in a sidebar, results on the right */
+/* Search goes across the top, filters on the left, and results on the right */
 .directory {
   display: grid;
   grid-template-columns: 270px 1fr;
@@ -841,7 +815,7 @@ textarea[aria-invalid="true"] {
   align-items: start;
 }
 
-/* Search box across the top of the Resources page */
+/* The search box across the top of the Resources page */
 .directory-search {
   grid-column: 1 / -1;
 }
@@ -887,7 +861,7 @@ textarea[aria-invalid="true"] {
   font-size: 0.95rem;
 }
 
-/* The results: count, active filter buttons, and the list */
+/* The results part: the count, the filter buttons, and the list */
 .results-column {
   min-width: 0;
 }
@@ -911,7 +885,7 @@ textarea[aria-invalid="true"] {
   gap: 6px;
 }
 
-/* Active filter buttons (click one to remove that filter) */
+/* The little filter buttons (click one to turn that filter off) */
 .active-chip {
   min-height: 32px;
   padding: 4px 12px;
@@ -937,7 +911,7 @@ textarea[aria-invalid="true"] {
   font-size: 0.9rem;
 }
 
-/* "No Matches" message */
+/* The "No Matches" message */
 .empty-state {
   text-align: center;
 }
@@ -963,7 +937,7 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 8. Map page ---------- */
-/* One rounded frame: the list sidebar on the left, the map on the right */
+/* One rounded box with the list on the left and the map on the right */
 .map-frame {
   position: relative;
   display: grid;
@@ -971,7 +945,7 @@ textarea[aria-invalid="true"] {
   height: calc(100vh - 300px);
   min-height: 520px;
   overflow: hidden;
-  isolation: isolate;       /* keeps the map under the sticky header */
+  isolation: isolate;       /* keeps the map from covering the sticky header */
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--white);
@@ -986,7 +960,7 @@ textarea[aria-invalid="true"] {
   height: 100%;
 }
 
-/* The panel next to the map: filters and the list of places */
+/* The part next to the map with the filters and the list of places */
 .map-panel {
   display: flex;
   flex-direction: column;
@@ -1018,7 +992,7 @@ textarea[aria-invalid="true"] {
   padding-bottom: 8px;
 }
 
-/* The map panel is narrow, so its dropdowns use less side padding */
+/* The map's side panel is skinny, so its dropdowns get less padding */
 .map-filters select {
   padding-left: 14px;
   padding-right: 32px;
@@ -1064,7 +1038,7 @@ textarea[aria-invalid="true"] {
   margin-top: 8px;
 }
 
-/* "Show on Map" and "Details" buttons in the list */
+/* The "Show on Map" and "Details" buttons in the list */
 .map-list-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1085,7 +1059,7 @@ textarea[aria-invalid="true"] {
   font-weight: 500;
 }
 
-/* Shown when the map can't load */
+/* Only shows up when the map can't load */
 .map-fallback {
   position: absolute;
   top: 0;
@@ -1101,7 +1075,7 @@ textarea[aria-invalid="true"] {
   text-align: center;
 }
 
-/* Card that opens when you click a pin */
+/* The card that pops up when you click a pin */
 .map-preview {
   position: absolute;
   top: 16px;
@@ -1116,7 +1090,6 @@ textarea[aria-invalid="true"] {
   box-shadow: var(--big-shadow);
 }
 
-/* The card that opens when you pick a pin */
 .preview-item + .preview-item {
   margin-top: 14px;
   padding-top: 14px;
@@ -1146,7 +1119,7 @@ textarea[aria-invalid="true"] {
   right: 8px;
 }
 
-/* Map / List switch (only shown on phones and tablets) */
+/* The Map / List switch (only on phones and tablets) */
 .view-toggle {
   display: none;
   padding: 3px;
@@ -1154,7 +1127,6 @@ textarea[aria-invalid="true"] {
   background: var(--gray);
 }
 
-/* Map / List switch buttons (phones and tablets) */
 .view-toggle button {
   min-height: 44px;
   padding: 8px 20px;
@@ -1172,19 +1144,18 @@ textarea[aria-invalid="true"] {
   box-shadow: var(--shadow);
 }
 
-/* Map pins and controls */
+/* Map pins and the zoom buttons */
 .leaflet-container {
   font-family: "Inter", Arial, sans-serif;
 }
 
 
-/* Move the map's zoom buttons away from the edge */
+/* Move the zoom buttons in a little from the edge */
 .leaflet-top.leaflet-left {
   left: auto;
   right: 12px;
 }
 
-/* Map pins */
 .pin {
   display: flex;
   align-items: center;
@@ -1216,14 +1187,14 @@ textarea[aria-invalid="true"] {
   gap: 12px;
 }
 
-/* Event filter dropdowns */
+/* The event filter dropdowns */
 .filter-row .field {
   flex: 1 1 200px;
   max-width: 260px;
   margin: 0;
 }
 
-/* Keep the event list at a comfortable reading width */
+/* Don't let the event list get too wide to read easily */
 .events-page {
   max-width: 960px;
   margin-left: 0;
@@ -1239,12 +1210,12 @@ textarea[aria-invalid="true"] {
   font-size: 1.5rem;
 }
 
-/* The list of events and each event row */
+/* The event list and each event in it */
 .event-list {
   border-top: 1px solid var(--line);
 }
 
-/* Each event is a row. The title button stretches over the whole row, so you can click anywhere. */
+/* Each event is a row. The title button covers the whole row, so you can click anywhere on it. */
 .event-card {
   position: relative;
   display: flex;
@@ -1263,7 +1234,7 @@ textarea[aria-invalid="true"] {
   outline-offset: -3px;
 }
 
-/* Date tile on each event ("12 DEC") */
+/* The date box on each event ("12 DEC") */
 .event-date {
   width: 64px;
   flex: none;
@@ -1288,7 +1259,7 @@ textarea[aria-invalid="true"] {
   margin: 6px 0 4px;
 }
 
-/* Date, time, and place lines with icons */
+/* The date, time, and place lines with their icons */
 .event-meta {
   display: flex;
   gap: 8px;
@@ -1303,7 +1274,6 @@ textarea[aria-invalid="true"] {
   margin-top: 3px;
 }
 
-/* The event title is a button that covers the whole row */
 .event-open {
   padding: 0;
   border: 0;
@@ -1336,7 +1306,7 @@ textarea[aria-invalid="true"] {
 }
 
 
-/* "Past Events" section that opens and closes */
+/* The "Past Events" section that opens and closes */
 .past-events {
   margin-top: 40px;
   border-top: 1px solid var(--line);
@@ -1351,14 +1321,13 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 10. Emergency page ---------- */
-/* Four phone numbers as a two-by-two grid of cards */
+/* The four phone numbers as a 2 by 2 grid of cards */
 .call-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
-/* Emergency phone number cards (911, 988, 211) */
 .call-card {
   display: flex;
   flex-direction: column;
@@ -1387,7 +1356,7 @@ textarea[aria-invalid="true"] {
   color: var(--blue);
 }
 
-/* 911 gets a red edge and red number */
+/* 911 gets a red edge and a red number so it stands out */
 .call-card.is-911 {
   border-left: 6px solid var(--red);
 }
@@ -1396,12 +1365,12 @@ textarea[aria-invalid="true"] {
   color: var(--red);
 }
 
-/* The county number is long, so it is a little smaller */
+/* The county number is long, so we made it a little smaller */
 .call-card.is-long strong {
   font-size: 2.1rem;
 }
 
-/* Numbered "Before a Storm" steps */
+/* The numbered "Before a Storm" steps */
 .steps {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1446,7 +1415,7 @@ textarea[aria-invalid="true"] {
   color: var(--blue);
 }
 
-/* The past-storm photo sits beside the sources, near the bottom */
+/* The past storm photo goes next to the sources, near the bottom */
 .history-sources {
   display: grid;
   grid-template-columns: 5fr 7fr;
@@ -1454,7 +1423,7 @@ textarea[aria-invalid="true"] {
   align-items: start;
 }
 
-/* Hurricane Milton photo and its caption */
+/* The Hurricane Milton photo and its caption */
 .history-figure {
   margin: 0;
 }
@@ -1494,7 +1463,7 @@ textarea[aria-invalid="true"] {
   color: var(--blue);
 }
 
-/* Columns of official links */
+/* Columns of links to official sites */
 .link-columns {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -1513,7 +1482,7 @@ textarea[aria-invalid="true"] {
   padding: 6px 0;
 }
 
-/* Sources list at the bottom of the page */
+/* The sources list at the bottom of the page */
 .sources-box h2 {
   font-size: 1.5rem;
 }
@@ -1533,8 +1502,8 @@ textarea[aria-invalid="true"] {
 
 
 /* ---------- 11. About and Contact ---------- */
-/* Each About section: title on the left, text on the right */
-/* Each About section: a short title column and a wide text column, split by a thin line */
+/* Each About section has its title on the left and the text on the right */
+/* (a skinny title column and a wide text column, with a thin line between them) */
 .row {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -1543,7 +1512,6 @@ textarea[aria-invalid="true"] {
   border-top: 1px solid var(--line);
 }
 
-/* About page: rows with a heading on the left and text on the right */
 .row:first-child {
   border-top: 0;
 }
@@ -1596,7 +1564,7 @@ details.disclosure summary {
   cursor: pointer;
 }
 
-/* Tables (About page counts) */
+/* Tables (like the counts on the About page) */
 .table-wrap {
   overflow-x: auto;
   margin-bottom: 16px;
@@ -1622,7 +1590,7 @@ thead th {
   font-weight: 500;
 }
 
-/* Sources list on the About page */
+/* The sources list on the About page */
 .sources-list {
   padding-left: 22px;
   list-style: decimal;
@@ -1643,7 +1611,7 @@ thead th {
   align-items: start;
 }
 
-/* Form boxes get a moderate corner instead of a full pill */
+/* Form boxes get slightly rounded corners instead of a full pill shape */
 #contact-form input,
 #contact-form select,
 #contact-form textarea {
@@ -1656,7 +1624,7 @@ thead th {
   font-size: 0.95rem;
 }
 
-/* Thank-you message after the form is sent */
+/* The thank-you message after the form is sent */
 .success-box {
   padding: 32px 0;
   border-top: 1px solid var(--line);
@@ -1671,7 +1639,7 @@ thead th {
   color: var(--ink-2);
 }
 
-/* Extra info next to the form */
+/* The extra info next to the form */
 .side-info h2 {
   margin-bottom: 12px;
   font-size: 1.25rem;
@@ -1687,7 +1655,7 @@ thead th {
   color: var(--ink-2);
 }
 
-/* Print and Clear buttons on the Saved page */
+/* The Print and Clear buttons on the Saved page */
 .page-tools {
   display: flex;
   flex-wrap: wrap;
@@ -1706,7 +1674,7 @@ thead th {
   box-shadow: var(--big-shadow);
 }
 
-/* The pop-up's box and close button */
+/* The pop-up box and its close button */
 #details-dialog[open] {
   animation: rise 0.3s ease;
 }
@@ -1722,7 +1690,7 @@ thead th {
   background: var(--gray);
 }
 
-/* Category labels and title at the top of the pop-up */
+/* The category labels and title at the top of the pop-up */
 .dialog-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1741,7 +1709,7 @@ thead th {
   color: var(--ink-2);
 }
 
-/* Short facts sit in two columns. Long ones (like Eligibility) use the full width. */
+/* Short facts go in two columns. Longer ones (like Eligibility) take up the whole width. */
 .details-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1750,7 +1718,6 @@ thead th {
   border-top: 1px solid var(--line);
 }
 
-/* The facts in the pop-up (phone, hours, cost...) */
 .fact {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
@@ -1774,7 +1741,7 @@ thead th {
   margin-top: 8px;
 }
 
-/* "Call ahead" note */
+/* The "call ahead" note */
 .dialog-verified {
   display: flex;
   gap: 8px;
@@ -1789,7 +1756,7 @@ thead th {
   margin-top: 2px;
 }
 
-/* Save button and "Was this helpful?" at the bottom */
+/* The Save button and "Was this helpful?" at the bottom */
 .dialog-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1822,7 +1789,7 @@ thead th {
   box-shadow: var(--big-shadow);
 }
 
-/* Accessibility panel when it's open */
+/* The accessibility panel when it's open */
 .a11y-panel[open] {
   animation: rise 0.25s ease;
 }
@@ -1837,7 +1804,7 @@ thead th {
   background: rgba(14, 26, 38, 0.12);
 }
 
-/* On/off switches */
+/* On/off switches (they're really just checkboxes made to look like switches) */
 .switch {
   display: flex;
   align-items: center;
@@ -1850,7 +1817,6 @@ thead th {
   cursor: pointer;
 }
 
-/* On/off switches (they are checkboxes styled as switches) */
 .switch input {
   appearance: none;
   position: relative;
@@ -1881,14 +1847,14 @@ thead th {
   left: 21px;
 }
 
-/* Reset button at the bottom of the panel */
+/* The Reset button at the bottom of the panel */
 .a11y-actions {
   display: flex;
   justify-content: space-between;
   margin-top: 18px;
 }
 
-/* What each setting does */
+/* What each setting actually does */
 html.high-contrast {
   --ink: #000000;
   --ink-2: #111111;
@@ -1899,7 +1865,7 @@ html.high-contrast {
   --gray: #ffffff;
 }
 
-/* High contrast setting: black and white with underlined links */
+/* High contrast: black and white, and links are underlined */
 html.high-contrast a {
   text-decoration: underline;
 }
@@ -1915,7 +1881,7 @@ html.high-contrast body {
   background-image: none;
 }
 
-/* Reading highlight setting: highlights the line under the mouse */
+/* Reading highlight: highlights whatever line your mouse is on */
 html.reading-highlight p:hover,
 html.reading-highlight li:hover,
 html.reading-highlight dd:hover,
@@ -1928,7 +1894,7 @@ html.reading-highlight label:hover {
   color: #000000;
 }
 
-/* Reading spacing setting: more space between lines and letters */
+/* Reading spacing: adds more space between lines and letters */
 html.reading-spacing body {
   line-height: 1.8;
   letter-spacing: 0.04em;
@@ -1947,7 +1913,7 @@ html.reading-spacing dd {
   font-size: 0.8rem;
 }
 
-/* Footer layout */
+/* How the footer is laid out */
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -1983,7 +1949,7 @@ html.reading-spacing dd {
   margin-bottom: 6px;
 }
 
-/* Small message at the bottom of the screen, like "Saved ..." */
+/* The small message at the bottom of the screen, like "Saved ..." (it slides up when it shows) */
 .toast {
   position: fixed;
   left: 50%;
@@ -2000,7 +1966,6 @@ html.reading-spacing dd {
   transition: opacity 0.25s;
 }
 
-/* The short message at the bottom ("Saved ...") slides up when shown */
 .toast.is-visible {
   opacity: 1;
   pointer-events: auto;
@@ -2027,7 +1992,7 @@ html.reading-spacing dd {
   50% { transform: scale(1.3); }
 }
 
-/* Turn off all motion if the device asks for reduced motion */
+/* If someone's device is set to reduce motion, turn off all the animations */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -2037,7 +2002,7 @@ html.reading-spacing dd {
 
 }
 
-/* Tablets (narrower than 1024px) */
+/* Tablets (screens narrower than 1024px) */
 @media (max-width: 1023px) {
   .site-header {
     position: static;
@@ -2066,7 +2031,7 @@ html.reading-spacing dd {
     grid-template-columns: 1fr;
   }
 
-  /* Filters sit in one row above the results */
+  /* The filters go in one row above the results */
   .filter-panel {
     position: static;
     display: flex;
@@ -2098,7 +2063,7 @@ html.reading-spacing dd {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* Map: switch between the map and the list */
+  /* Map: you switch between the map and the list */
   .view-toggle {
     display: inline-flex;
   }
@@ -2148,7 +2113,7 @@ html.reading-spacing dd {
   }
 }
 
-/* Phones (narrower than 700px) */
+/* Phones (screens narrower than 700px) */
 @media (max-width: 699px) {
   .container {
     padding: 0 20px;
@@ -2236,7 +2201,7 @@ html.reading-spacing dd {
   }
 }
 
-/* Printing the Saved list */
+/* When you print the Saved list */
 .print-only {
   display: none;
 }
@@ -2259,7 +2224,7 @@ html.reading-spacing dd {
 
 
 /* ---------- 16. Extra pieces ---------- */
-/* The "More" button in the header (opens About, Sources, and Contact) */
+/* The "More" button in the header (it opens About, Sources, and Contact) */
 .more-button {
   display: flex;
   align-items: center;
@@ -2274,7 +2239,7 @@ html.reading-spacing dd {
 }
 
 
-/* The resource name is a button that looks like a link */
+/* The resource name is really a button, but it looks like a link */
 .resource-title button {
   padding: 0;
   border: 0;
@@ -2295,7 +2260,7 @@ html.reading-spacing dd {
   align-items: flex-start;
 }
 
-/* "Check Form" button with the demo note beside it */
+/* The "Check Form" button with the demo note next to it */
 .form-submit {
   display: flex;
   flex-wrap: wrap;
@@ -2304,7 +2269,7 @@ html.reading-spacing dd {
 }
 
 
-/* Numbered circles for pins that are close together */
+/* The numbered circles for pins that are close together */
 .marker-cluster-small div,
 .marker-cluster-medium div,
 .marker-cluster-large div {
@@ -2324,7 +2289,7 @@ html.reading-spacing dd {
   }
 }
 
-/* Phone sizes (these come last so they win) */
+/* Phone sizes (these go last so they override everything above) */
 @media (max-width: 699px) {
 
   h1 {
@@ -2337,7 +2302,7 @@ html.reading-spacing dd {
   }
 }
 
-/* Phones: keep Saved, Accessibility, and More on the same row as the logo */
+/* Phones: keep Saved, Accessibility, and More on the same line as the logo */
 @media (max-width: 699px) {
 
   .header-actions {
@@ -2379,7 +2344,7 @@ html.reading-spacing dd {
     font-size: 1rem;
   }
 
-  /* Hide the small magnifier so the placeholder has room */
+  /* Hide the little magnifying glass so the placeholder text fits */
   .search-bar > span[data-icon] {
     display: none;
   }
@@ -2403,7 +2368,7 @@ html.reading-spacing dd {
 }
 
 
-/* Round accessibility button in the bottom-left corner of every page */
+/* The round accessibility button in the bottom-left corner of every page */
 .a11y-launcher {
   position: fixed;
   z-index: 90;
@@ -2436,15 +2401,15 @@ h2 {
   letter-spacing: -0.02em;
 }
 
-/* The footer stays at the bottom on short pages */
+/* The footer stays at the bottom even on short pages */
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* The background photo is one layer the size of the screen. It stays put
-   while the page scrolls over it, so it never gets stretched. */
+/* The background photo is one layer the size of the screen. It stays in
+   place while the page scrolls over it, so it never gets stretched out. */
 body::before {
   content: "";
   position: fixed;
@@ -2456,20 +2421,20 @@ body::before {
   background-size: cover;
 }
 
-/* The main part of the page fills the space above the footer */
+/* The main part of the page fills up the space above the footer */
 main {
   flex: 1;
 }
 
-/* ----- Header: dark navy glass ----- */
+/* ----- Header: dark navy see-through glass ----- */
 .site-header {
-  z-index: 1000;            /* above the maps */
+  z-index: 1000;            /* stays on top of the maps */
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
 
-/* Header colors on the photo */
+/* Header colors on top of the photo */
 .logo,
 .saved-link,
 .more-button {
@@ -2491,7 +2456,7 @@ main {
   text-decoration: underline;
 }
 
-/* The page you are on gets a white pill */
+/* The page you're on gets a white pill */
 .nav-links a[aria-current="page"] {
   border-bottom: 0;
   border-radius: 999px;
@@ -2503,7 +2468,7 @@ main {
 }
 
 
-/* Desktop: the page links sit inside one glass pill */
+/* Desktop: the page links all sit inside one glass pill */
 @media (min-width: 1024px) {
   .header-inner {
     height: 72px;
@@ -2527,8 +2492,8 @@ main {
 }
 
 
-/* ----- Photo banner: the big hero on Home, a short title banner on other pages ----- */
-/* The title area is see-through, so the shared photo shows behind it */
+/* ----- Photo banner: the big hero on Home, and a shorter title banner on the other pages ----- */
+/* The title area is see-through so the photo shows behind it */
 .photo-band {
   color: var(--white);
 }
@@ -2545,51 +2510,51 @@ main {
   font-size: 1.15rem;
 }
 
-/* Every inner banner is the same height. The extra space at the
-   bottom is where the white panel overlaps (48px). */
+/* Every banner (except Home) is the same height. The extra space at
+   the bottom is where the panel overlaps it (48px). */
 .photo-band .page-intro {
   padding-top: 52px;
   padding-bottom: 96px;
 }
 
-/* ----- The content panel (one per page) ----- */
-/* This started as a frosted glass box. Section 20 now makes it
-   see-through, so the content sits right on the white page. */
-/* Only the background color is see-through, so the text stays crisp. */
+/* ----- The content panel (one on each page) ----- */
+/* This used to be a frosted glass box. Section 20 makes it
+   see-through now, so the content just sits on the white page. */
+/* Only the background is see-through, so the text still looks sharp. */
 .page-panel {
   position: relative;
-  width: calc(100% - 128px);   /* keeps the photo visible on both sides */
+  width: calc(100% - 128px);   /* lets you still see the photo on both sides */
   max-width: 1200px;
   margin: -48px auto 56px;
   padding: 44px 48px;
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 28px;
-  background: var(--glass-solid);   /* used if the browser can't blur */
+  background: var(--glass-solid);   /* backup color if the browser can't do blur */
 
-  /* The glass lets some dark photo through, so gray and blue text
-     inside the panel are a little darker to stay easy to read (4.5:1) */
+  /* The glass lets some of the dark photo through, so the gray and blue
+     text inside is a little darker so it's still easy to read (4.5:1) */
 }
 
-/* Browsers that can blur get the frosted glass */
+/* Browsers that can do blur get the frosted glass look */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .page-panel {
-    /* Blur the photo, then lift its brightness and color a little,
+    /* Blur the photo, then make it a little brighter and more colorful
        so the glass looks milky instead of gray */
   }
 }
 
-/* The Map page keeps its padding small so the map stays big */
+/* The Map page has less padding so the map can be bigger */
 .page-panel.is-map {
   padding: 16px;
 }
 
-/* Inside the panel, the panel already sets the width and side space */
+/* The panel already sets the width and side space, so the inside doesn't need to */
 .page-panel .container {
   max-width: none;
   padding: 0;
 }
 
-/* No extra space above the first section or below the last one */
+/* No extra space above the first section or under the last one */
 .page-panel > .section:first-child,
 .page-panel > :first-child .section:first-child {
   padding-top: 0;
@@ -2628,7 +2593,7 @@ main {
   padding: 32px 0;
 }
 
-/* Section headings with a small wave under them */
+/* Section headings with a little wave under them */
 .section-title {
   margin-bottom: 20px;
 }
@@ -2659,10 +2624,10 @@ main {
   text-align: center;
 }
 
-/* Home hero text sizes */
+/* Text sizes in the Home hero */
 .hero-content {
   padding-top: 56px;
-  padding-bottom: 112px;     /* leaves room for the panel overlap */
+  padding-bottom: 112px;     /* leaves room for where the panel overlaps */
 }
 
 .hero h1 {
@@ -2680,7 +2645,7 @@ main {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
-/* A crisp white search bar with an orange button */
+/* A clean white search bar with an orange button */
 .hero .search-bar {
   max-width: 720px;
   min-height: 60px;
@@ -2699,7 +2664,7 @@ main {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Sits above the panel overlap so it is never covered */
+/* Sits above the panel so it never gets covered */
 .hero-credit {
   right: 24px;
   bottom: 60px;
@@ -2707,14 +2672,14 @@ main {
   font-size: 0.7rem;
 }
 
-/* ----- Browse by Need: 4 columns, 3 rows ----- */
+/* ----- Browse by Need: 4 columns and 3 rows ----- */
 .need-link {
   padding: 16px 10px;
   font-size: 1.1rem;
   transition: background 0.2s;
 }
 
-/* Category links on hover */
+/* What the category links do on hover */
 .need-link:hover {
   background: var(--white);
   color: var(--blue);
@@ -2724,7 +2689,7 @@ main {
   color: var(--blue);
 }
 
-/* ----- Featured resources: three equal cards ----- */
+/* ----- Featured Resources: three cards that are all the same size ----- */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2749,7 +2714,7 @@ main {
   padding-right: 44px;
 }
 
-/* The bookmark sits in the top-right corner of each card */
+/* The bookmark goes in the top-right corner of each card */
 .card-grid .resource-actions {
   position: absolute;
   top: 14px;
@@ -2780,12 +2745,12 @@ main {
   background: var(--white);
 }
 
-/* Don't show an empty box when a list has nothing in it */
+/* If a list is empty, don't show an empty box */
 .resource-list:empty {
   display: none;
 }
 
-/* No line under the last item in a list */
+/* No line under the last thing in a list */
 .resource:last-child,
 .event-card:last-child,
 .sources-box li {
@@ -2803,12 +2768,12 @@ main {
   gap: 20px;
 }
 
-/* ----- One resource (list row or card) ----- */
+/* ----- One resource (as a list row or a card) ----- */
 .resource {
   padding: 24px 0;
 }
 
-/* Resource card text: category line, name, and "For:" line */
+/* The text on a resource card: the category line, the name, and the "For:" line */
 .resource-meta {
   display: flex;
   align-items: center;
@@ -2827,7 +2792,7 @@ main {
   font-size: 1.25rem;
 }
 
-/* Cost badge, then who it is for on its own line */
+/* The cost badge, then who it's for on its own line */
 .cost-tag {
   display: inline-block;
   margin-top: 12px;
@@ -2857,7 +2822,7 @@ main {
   font-weight: 600;
 }
 
-/* "View Details" arrow */
+/* The little arrow after "View Details" */
 .details-link::after {
   content: "›";
   margin-left: 6px;
@@ -2873,8 +2838,8 @@ main {
   min-height: 56px;
 }
 
-/* Desktop list rows: the description on the left, cost, who it's for,
-   and "View Details" in a column on the right */
+/* Desktop rows: the description on the left, and the cost, who it's
+   for, and "View Details" stacked on the right */
 @media (min-width: 1024px) {
   .resource-list .resource-info {
     display: grid;
@@ -2892,7 +2857,7 @@ main {
   }
 }
 
-/* ----- Emergency, Contact, Saved ----- */
+/* ----- Emergency, Contact, and Saved ----- */
 .demo-note {
   margin-bottom: 12px;
   padding: 10px 14px;
@@ -2910,7 +2875,7 @@ main {
   margin-top: 24px;
 }
 
-/* Date tiles on the Events page */
+/* Date boxes on the Events page */
 .event-date {
   height: fit-content;
   padding: 10px 0;
@@ -2919,7 +2884,7 @@ main {
   text-align: center;
 }
 
-/* Event date tile colors */
+/* Event date box colors */
 .event-day,
 .event-month {
   color: var(--blue-dark);
@@ -2934,7 +2899,7 @@ main {
   font-size: 1.2rem;
 }
 
-/* ----- Footer: compact dark navy ----- */
+/* ----- Footer: small and dark navy ----- */
 .site-footer {
   padding: 28px 0 24px;
 }
@@ -2950,7 +2915,7 @@ main {
   border-bottom-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Round accessibility button in the bottom-left corner */
+/* Where the accessibility button sits in the corner */
 .a11y-launcher {
   left: 12px;
   bottom: 12px;
@@ -2959,14 +2924,14 @@ main {
 }
 
 
-/* ----- High contrast: no photo and no see-through parts ----- */
+/* ----- High contrast: no photo and nothing see-through ----- */
 html.high-contrast .site-header,
 html.high-contrast .site-footer,
 html.high-contrast .photo-band {
   background: #000000;
 }
 
-/* High contrast: plain black and white, no photo */
+/* High contrast: just black and white, no photo */
 html.high-contrast body {
   background: #000000;
 }
@@ -3042,13 +3007,13 @@ html.high-contrast .page-panel {
 
 /* ---------- 18. Ocean look ---------- */
 /* The underwater photo, the sea-blue glass, and the ocean colors
-   for each part of the site. The color list is in section 1. */
+   for each part of the site. All the colors are listed at the top. */
 
 body {
   background: var(--abyss);
 }
 
-/* Underwater photo with a deep blue fade toward the bottom */
+/* The underwater photo, with a deep blue fade toward the bottom */
 body::before {
   background-image:
     linear-gradient(180deg, rgba(4, 40, 72, 0.1) 0%, rgba(4, 40, 72, 0.3) 45%, rgba(4, 34, 62, 0.55) 100%),
@@ -3056,14 +3021,14 @@ body::before {
   background-position: center top;
 }
 
-/* Elegant serif for the big page titles */
+/* A fancy serif font for the big page titles */
 .photo-band h1 {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 600;
   letter-spacing: 0;
 }
 
-/* Small spaced-out line above the home title */
+/* The small spaced-out line above the home title */
 .hero-eyebrow {
   display: flex;
   align-items: center;
@@ -3096,7 +3061,7 @@ body::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-4 12 0t12 0' fill='none' stroke='%238ff3fa' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x;
 }
 
-/* Boxes and form fields use the surface color (white on the white page) */
+/* Boxes and form fields use the surface color (which is white on the white page) */
 .drawer,
 input[type="text"],
 input[type="email"],
@@ -3123,12 +3088,12 @@ textarea,
   background: transparent;
 }
 
-/* Light arrow on the dropdowns */
+/* A light arrow on the dropdowns */
 select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239dbbd0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* Text box placeholder and focus colors */
+/* Placeholder text and focus colors for text boxes */
 input::placeholder,
 textarea::placeholder {
   color: #8eaabd;
@@ -3141,7 +3106,7 @@ textarea:focus,
   box-shadow: 0 0 0 4px rgba(94, 227, 239, 0.25);
 }
 
-/* ----- Header: dark sea glass, aqua pill for the page you are on ----- */
+/* ----- Header: dark sea glass, with an aqua pill for the page you're on ----- */
 .site-header {
   background: rgba(8, 52, 90, 0.82);
   border-bottom-color: rgba(94, 227, 239, 0.18);
@@ -3159,7 +3124,7 @@ textarea:focus,
   }
 }
 
-/* ----- The panel: dark frosted glass (section 20 replaces this with white) ----- */
+/* ----- The panel: dark frosted glass (section 20 changes this to white) ----- */
 .page-panel {
   border-color: rgba(94, 227, 239, 0.22);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -3175,12 +3140,12 @@ textarea:focus,
   }
 }
 
-/* ----- Buttons: coral pill, and an aqua outline for the second choice ----- */
+/* ----- Buttons: a coral pill, and an aqua outline for the second choice ----- */
 .button:hover {
   background: #ff6f5c;
 }
 
-/* Second-choice buttons: aqua outline */
+/* Second-choice buttons get an aqua outline */
 .button-secondary {
   border: 1px solid rgba(94, 227, 239, 0.5);
   background: transparent;
@@ -3200,7 +3165,7 @@ textarea:focus,
   backdrop-filter: blur(12px);
 }
 
-/* Hero search bar and links */
+/* The hero's search bar and links */
 .hero .search-bar .icon {
   color: var(--blue);
 }
@@ -3209,13 +3174,13 @@ textarea:focus,
   color: var(--blue-dark);
 }
 
-/* Map preview box on Home */
+/* The map box on the Home page */
 .tile-dark {
   border: 1px solid rgba(94, 227, 239, 0.22);
   background: linear-gradient(135deg, #0b4470, #1d6a9c);
 }
 
-/* Home map tile background */
+/* The background behind the little map */
 .map-tile-map {
   background: #15486f;
 }
@@ -3226,18 +3191,18 @@ textarea:focus,
   color: #9ff5c9;
 }
 
-/* Active filter button on hover */
+/* Filter buttons on hover */
 .active-chip:hover {
   background: rgba(94, 227, 239, 0.25);
 }
 
-/* Note that says the listings are samples */
+/* The note that says the listings are samples */
 .demo-note {
   border: 1px solid rgba(94, 227, 239, 0.25);
   color: var(--blue-dark);
 }
 
-/* Date tiles and the switch in the accessibility panel */
+/* Date boxes, and the switches in the accessibility panel */
 .switch input {
   background: #4d6a80;
 }
@@ -3251,7 +3216,7 @@ textarea:focus,
   background: #15486f;
 }
 
-/* Map colors and controls */
+/* Map colors and the zoom buttons */
 .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(1.15) contrast(0.8) saturate(0.45);
 }
@@ -3275,7 +3240,7 @@ textarea:focus,
   background: var(--gray);
 }
 
-/* Map clusters: deep teal so the white numbers are easy to see */
+/* Pin circles: deep teal so the white numbers are easy to read */
 .marker-cluster-small div,
 .marker-cluster-medium div,
 .marker-cluster-large div {
@@ -3290,7 +3255,7 @@ textarea:focus,
   background-color: rgba(94, 227, 239, 0.3);
 }
 
-/* Small dark pop-ups: skip link and the "Saved" message */
+/* Small dark pop-ups: the skip link and the "Saved" message */
 .skip-link,
 .toast {
   border: 1px solid rgba(94, 227, 239, 0.35);
@@ -3299,13 +3264,13 @@ textarea:focus,
 }
 
 
-/* Emergency link when you are on the Emergency page */
+/* The Emergency link when you're on the Emergency page */
 .nav-links .nav-emergency[aria-current="page"] {
   background: var(--red);
   color: #2b0904;
 }
 
-/* ----- Footer: the deepest blue ----- */
+/* ----- Footer: the darkest blue ----- */
 .site-footer {
   border-top: 1px solid rgba(143, 243, 250, 0.2);
   background: var(--abyss);
@@ -3389,17 +3354,17 @@ html.high-contrast .event-card {
   color: #0a3a63;
 }
 
-/* Accessibility button on hover */
+/* The accessibility button on hover */
 .a11y-launcher:hover {
   background: #d9f9fc;
 }
 
 
 /* ---------- 19. Category colors and waves ---------- */
-/* Each category has its own Florida ocean color in data.js.
-   The JavaScript puts it on the tile, card, or pin as --cat. */
+/* Each category has its own beachy Florida color in data.js.
+   The JavaScript puts that color on the tile, card, or pin as --cat. */
 
-/* Browse by Need: colored icon in a soft circle, colored arrow */
+/* Browse by Need: a colored icon in a soft circle, and a colored arrow */
 .need-link .icon {
   box-sizing: content-box;
   padding: 9px;
@@ -3408,13 +3373,13 @@ html.high-contrast .event-card {
   color: var(--cat);
 }
 
-/* Each category's color on its icon, card edge, and pin */
+/* The arrow uses the category's color too */
 .need-link::after,
 .need-link:hover::after {
   color: var(--cat);
 }
 
-/* Resource cards: colored left edge and icon */
+/* Resource cards: a colored left edge and icon */
 .resource {
   padding-left: 18px;
 }
@@ -3428,7 +3393,7 @@ html.high-contrast .event-card {
   color: var(--cat);
 }
 
-/* Map pins: category color with a dark icon */
+/* Map pins: the category's color with a dark icon */
 .pin {
   background: var(--cat);
   color: var(--abyss);
@@ -3440,8 +3405,8 @@ html.high-contrast .event-card {
 }
 
 /* A wavy "tide line" at the bottom of the photo banner.
-   (Section 20 moves it to the very bottom and fills it with white.)
-   The panel covers the bottom 48px of the photo band, so the line sits at 56px. */
+   (Section 20 moves it all the way down and fills it with white.)
+   The panel covers the bottom 48px of the banner, so the line sits at 56px. */
 .photo-band {
   position: relative;
 }
@@ -3477,14 +3442,14 @@ html.high-contrast .event-card {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 12q60-12 120 0t120 0' fill='none' stroke='%238ff3fa' stroke-opacity='0.5' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
 }
 
-/* Buttons: a small wave rolls along the bottom on hover
-   (the reduced-motion rule in section 15 stops it) */
+/* Buttons: a little wave rolls along the bottom when you hover
+   (the reduced-motion rule in section 15 turns this off) */
 .button {
   position: relative;
   overflow: hidden;
 }
 
-/* The wave itself, hidden until the mouse is over the button */
+/* The wave itself, which stays hidden until your mouse is on the button */
 .button::after {
   content: "";
   position: absolute;
@@ -3506,7 +3471,7 @@ html.high-contrast .event-card {
   }
 }
 
-/* High contrast: plain black instead of colors, no waves */
+/* High contrast: plain black instead of colors, and no waves */
 html.high-contrast .need-link,
 html.high-contrast .resource,
 html.high-contrast .pin {
@@ -3550,7 +3515,7 @@ html.high-contrast .button::after {
     font-size: 1.15rem;
   }
 
-  /* Header: logo row on top, then all five links in one row */
+  /* Header: the logo on top, then all five links in one row */
   .nav-links {
     display: flex;
     justify-content: space-between;
@@ -3614,12 +3579,12 @@ html.high-contrast .button::after {
     padding-bottom: 52px;
   }
 
-  /* The panel overlaps less on phones, so the tide line sits lower */
+  /* The panel overlaps less on phones, so the wave line sits lower */
   .photo-band::after {
     bottom: 32px;
   }
 
-  /* The panel almost fills the screen, so the text has more room */
+  /* The panel takes up almost the whole screen so the text has more room */
   .page-panel {
     width: calc(100% - 12px);
     margin: -24px auto 24px;
@@ -3627,7 +3592,7 @@ html.high-contrast .button::after {
     border-radius: 20px;
   }
 
-  /* Lists sit right on the panel instead of in another box */
+  /* Lists sit right on the panel instead of inside another box */
   .resource-list,
   .event-list {
     padding: 0;
@@ -3650,7 +3615,7 @@ html.high-contrast .button::after {
     padding: 18px;
   }
 
-  /* Narrower gaps so long names like "Transportation" fit in two columns */
+  /* Smaller gaps so long names like "Transportation" still fit in two columns */
   .need-grid {
     column-gap: 16px;
   }
@@ -3664,7 +3629,7 @@ html.high-contrast .button::after {
     white-space: normal;
   }
 
-  /* Resources: the two dropdowns side by side, so results show sooner */
+  /* Resources: two dropdowns side by side, so you see results sooner */
   .filter-panel {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -3690,7 +3655,7 @@ html.high-contrast .button::after {
     width: 100%;
   }
 
-  /* Events: the whole row is tappable, so the arrow isn't needed */
+  /* Events: you can tap the whole row, so we don't need the arrow */
   .event-card {
     padding-right: 0;
   }
@@ -3699,7 +3664,7 @@ html.high-contrast .button::after {
     display: none;
   }
 
-  /* Emergency: 911 on top, then 988 and 211 side by side */
+  /* Emergency: 911 on top, then 988 and 211 next to each other */
   .call-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
@@ -3714,13 +3679,13 @@ html.high-contrast .button::after {
     grid-column: 1 / -1;
   }
 
-  /* Room at the bottom so the accessibility button doesn't cover the footer */
+  /* Extra room at the bottom so the accessibility button doesn't cover the footer */
   .site-footer {
     padding-bottom: 72px;
   }
 }
 
-/* ----- Very small phones ----- */
+/* ----- Really small phones ----- */
 @media (max-width: 379px) {
   .hero h1 {
     font-size: 2rem;
@@ -3731,7 +3696,7 @@ html.high-contrast .button::after {
     font-size: 0.75rem;
   }
 
-  /* Skip the subtitle so the categories show on the first screen */
+  /* Skip the subtitle so you can see the categories right away */
   .hero-lead {
     display: none;
   }
@@ -3749,7 +3714,7 @@ html.high-contrast .button::after {
     padding: 5px 8px;
   }
 
-  /* One column again: there isn't room for two */
+  /* Back to one column since there isn't room for two */
   .filter-panel,
   .call-grid {
     grid-template-columns: 1fr;
@@ -3759,9 +3724,9 @@ html.high-contrast .button::after {
 
 /* ---------- 20. White page below the photo ---------- */
 /* The photo stays at the top. Under the wave, the page turns a soft
-   white so the lists and cards are easy to read. */
+   white so the lists and cards are easier to read. */
 
-/* Each photo banner has its own copy of the photo, framed on the diver */
+/* Each photo banner has its own copy of the photo, lined up on the diver */
 .photo-band {
   background:
     linear-gradient(180deg, rgba(4, 40, 72, 0.15), rgba(4, 40, 72, 0.35)),
@@ -3777,12 +3742,12 @@ body::before {
   background-image: url("../images/ocean-sunlight.jpg");
 }
 
-/* 90% white under the photo banner, so the photo barely shows */
+/* 90% white under the photo banner, so you can barely see the photo */
 main {
   background: rgba(246, 251, 253, 0.9);
 }
 
-/* The wave: white below the line, so it flows into the white page */
+/* The wave: white under the line so it blends into the white page */
 .photo-band::after {
   bottom: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 12q60-12 120 0t120 0V24H0z' fill='%23f6fbfd' fill-opacity='0.9'/%3E%3Cpath d='M0 12q60-12 120 0t120 0' fill='none' stroke='%238ff3fa' stroke-width='2'/%3E%3C/svg%3E");
@@ -3796,7 +3761,7 @@ main {
   bottom: 32px;
 }
 
-/* No box anymore: the content sits right on the white page */
+/* No box anymore, the content just sits on the white page */
 .page-panel {
   margin-top: 0;
   border: 0;
@@ -3805,7 +3770,7 @@ main {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 
-  /* Dark text colors for a light background */
+  /* Dark text colors since the background is light now */
   --ink: #0b2a45;
   --ink-2: #1d3d5a;
   --muted: #46627a;
@@ -3893,12 +3858,12 @@ main {
   color: var(--ink);
 }
 
-/* Header stays solid navy */
+/* The header stays solid navy */
 .site-header {
   background: #0a3a63;
 }
 
-/* 911 shows in red */
+/* 911 shows up in red */
 .page-panel .is-911 strong,
 .page-panel .call-card.is-911 strong {
   color: #b42318;
@@ -3920,23 +3885,23 @@ main {
   }
 }
 
-/* The same wave at the bottom of every page: the white page
-   meets the dark blue footer along the wave line */
-/* The whole wave sits just above the footer, so the footer's flat
-   top edge lines up with the bottom of the wave (no straight line) */
+/* The same wave at the bottom of every page, where the white page
+   meets the dark blue footer */
+/* The whole wave sits right above the footer, so the footer's flat top
+   lines up with the bottom of the wave (so you don't see a straight line) */
 .site-footer::before {
   top: -23px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 12q60-12 120 0t120 0V24H0z' fill='%23072b4b'/%3E%3Cpath d='M0 12q60-12 120 0t120 0' fill='none' stroke='%238ff3fa' stroke-width='2'/%3E%3C/svg%3E");
 }
 
-/* Events page: the same layout, moved to the middle of the page */
+/* Events page: same layout, just moved to the middle of the page */
 .events-page {
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Resources filters: a plain sidebar. Each part has a small heading,
-   thin lines split the parts, and the checkboxes stack in a column. */
+/* Resources filters: a simple sidebar. Each part has a small heading,
+   thin lines split them up, and the checkboxes go in a column. */
 .filter-panel {
   padding: 0 28px 0 0;
   border: 0;
@@ -4003,8 +3968,8 @@ main {
   height: 18px;
 }
 
-/* Tablets and phones: the filters sit above the results, so the
-   line goes underneath instead of on the side */
+/* Tablets and phones: the filters go above the results, so the
+   line goes under them instead of on the side */
 @media (max-width: 1023px) {
   .filter-panel {
     padding: 0 0 20px;
@@ -4016,7 +3981,7 @@ main {
     width: 100%;
   }
 
-  /* The checkboxes sit in one row, since there's room */
+  /* The checkboxes go in one row since there's enough room */
   .more-filters {
     display: flex;
     flex-wrap: wrap;
@@ -4049,7 +4014,7 @@ main {
   }
 }
 
-/* High contrast: plain white page, no photo */
+/* High contrast: a plain white page with no photo */
 html.high-contrast main {
   background: #ffffff;
 }

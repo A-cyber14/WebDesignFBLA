@@ -1,11 +1,11 @@
 /* =========================================================
    map.js
-   The Map page. Every location gets a pin. The list next
-   to the map shows the same places, so people who can't use the
-   map (keyboard, screen reader, or offline) still get everything.
+   The Map page. Every location gets a pin. The list next to
+   the map has the same places, so people who can't use the map
+   (keyboard users, screen readers, or no internet) still see everything.
    ========================================================= */
 
-// The parts of the page this file changes
+// The parts of the page that this file fills in
 const mapApp = document.getElementById("map-app");
 const mapSearch = document.getElementById("map-search");
 const mapCategory = document.getElementById("map-category");
@@ -17,16 +17,16 @@ const preview = document.getElementById("map-preview");
 const previewBody = document.getElementById("preview-body");
 
 // Leaflet (the map library) loads from the internet. If it didn't load,
-// "L" won't exist and we show the list instead.
+// "L" won't exist, so we just show the list instead.
 const mapLoaded = typeof L !== "undefined";
 let map = null;
 let pinLayer = null;
-let pins = [];          // pins[i] is the pin for shownPlaces[i]
+let pins = [];          // pins[i] goes with shownPlaces[i]
 let shownPlaces = [];   // the places that match the filters right now
 
 
 /* ---------- 1. Which places match the filters? ---------- */
-// Every place that matches the search box, category, and city
+// Gets every place that matches the search box, category, and city
 function getMatchingPlaces() {
   const searchText = mapSearch.value.trim().toLowerCase();
   const category = mapCategory.value;
@@ -45,7 +45,7 @@ function getMatchingPlaces() {
 
 
 /* ---------- 2. The card that opens when you pick a place ---------- */
-// Fills in the card for one place, then shows it
+// Fills in the card for one place and then shows it
 function showPreview(index) {
   const place = shownPlaces[index];
   const resource = place.resource;
@@ -65,7 +65,7 @@ function showPreview(index) {
     </div>`;
   preview.hidden = false;
 
-  // Highlight the matching pin and list item
+  // Highlight the pin and the list item that go with it
   document.querySelectorAll(".pin.is-active").forEach(function (pin) {
     pin.classList.remove("is-active");
   });
@@ -77,7 +77,7 @@ function showPreview(index) {
   });
 }
 
-// The X button hides the card and un-highlights the pin
+// The X button closes the card and turns off the pin's highlight
 document.getElementById("preview-close").addEventListener("click", function () {
   preview.hidden = true;
   document.querySelectorAll(".pin.is-active").forEach(function (pin) {
@@ -87,17 +87,17 @@ document.getElementById("preview-close").addEventListener("click", function () {
 
 
 /* ---------- 3. Draw the list and the pins ---------- */
-// Redraws the list and the pins after any filter changes
+// Shows the list and the pins again whenever a filter changes
 function render() {
   shownPlaces = getMatchingPlaces();
 
-  // The list
+  // First, the list
   let listHTML = "";
   shownPlaces.forEach(function (place, index) {
     const resource = place.resource;
     const category = getCategory(resource.categories[0]);
 
-    // The "Show on Map" button only makes sense if the map loaded
+    // Only add a "Show on Map" button if the map actually loaded
     let showOnMapButton = "";
     if (mapLoaded) {
       showOnMapButton = `<button type="button" data-show="${index}">Show on Map<span class="visually-hidden">: ${resource.name}</span></button>`;
@@ -119,15 +119,15 @@ function render() {
   }
   mapList.innerHTML = listHTML;
 
-  // "1 location" or "12 locations"
+  // Say "1 location" or "12 locations" so it sounds right
   if (shownPlaces.length === 1) {
     mapCount.textContent = "1 location";
   } else {
     mapCount.textContent = shownPlaces.length + " locations";
   }
 
-  // Some services have no building (you call them), so they aren't on the map.
-  // We mention them under the list.
+  // Some places don't have a building (you just call them), so they can't go
+  // on the map. We mention them under the list so people know they exist.
   const phoneOnly = resources.filter(function (resource) {
     const matchesCategory = mapCategory.value === "all" || resource.categories.includes(mapCategory.value);
     return resource.locations.length === 0 && matchesCategory;
@@ -139,11 +139,11 @@ function render() {
     mapExtra.innerHTML = "";
   }
 
-  // The pins
+  // Now the pins
   if (!mapLoaded) {
     return;
   }
-  // Remove the old pins, then add one for each place
+  // Take off the old pins, then add a new one for each place
   pinLayer.clearLayers();
   pins = [];
   preview.hidden = true;
@@ -155,7 +155,7 @@ function render() {
       title: place.resource.name,
       alt: place.resource.name
     });
-    // Clicking a pin, or pressing Enter on it, opens its card
+    // Clicking a pin (or pressing Enter on it) opens its card
     pin.on("click", function () {
       showPreview(index);
     });
@@ -168,14 +168,14 @@ function render() {
     pins.push(pin);
   });
 
-  // Zoom the map to fit all the pins
+  // Zoom the map so all the pins fit
   if (shownPlaces.length > 0) {
     fitPins();
   }
 }
 
 
-// Frames all the pins with a little room around the edges
+// Fits all the pins on the screen with a little space around the edges
 function fitPins() {
   map.fitBounds(pinLayer.getBounds(), {
     padding: [40, 40],
@@ -185,27 +185,27 @@ function fitPins() {
 
 
 /* ---------- 4. If the map can't load, show the list ---------- */
-// Shows a message and switches to the list
+// Shows a message saying the map didn't load, and switches to the list
 function showListInstead() {
   document.getElementById("map-fallback").hidden = false;
   document.getElementById("map-offline").hidden = false;
   switchView("list");
 }
 
-// maptools.js calls this if the map pictures (tiles) fail to load
+// maptools.js runs this if the map pictures (tiles) don't load
 function onTilesFailed() {
   showListInstead();
 }
 
 
 /* ---------- 5. Map / List switch (phones and tablets) ---------- */
-// Shows either the map or the list (view is "map" or "list")
+// Shows the map or the list (view is either "map" or "list")
 function switchView(view) {
   mapApp.dataset.view = view;
   document.querySelectorAll("[data-view-button]").forEach(function (button) {
     button.setAttribute("aria-pressed", button.dataset.viewButton === view);
   });
-  // Leaflet needs to re-measure the map after it becomes visible again
+  // Leaflet has to measure the map again once it's showing, or it looks broken
   if (view === "map" && map) {
     setTimeout(function () {
       map.invalidateSize();
@@ -213,7 +213,7 @@ function switchView(view) {
   }
 }
 
-// The Map and List buttons
+// The Map and List buttons switch between the two
 document.querySelectorAll("[data-view-button]").forEach(function (button) {
   button.addEventListener("click", function () {
     switchView(button.dataset.viewButton);
@@ -223,7 +223,7 @@ document.querySelectorAll("[data-view-button]").forEach(function (button) {
 
 /* ---------- 6. Set up the map ---------- */
 if (mapLoaded) {
-  // Turn off zoom animations if the device is set to reduce motion
+  // If someone's device is set to reduce motion, turn off the zoom animations
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   map = L.map("map", {
     zoomAnimation: !reduceMotion,
@@ -231,22 +231,22 @@ if (mapLoaded) {
     markerZoomAnimation: !reduceMotion
   });
   addBaseTiles(map);
-  // Pins that are close together join into one numbered circle.
-  // Clicking the circle zooms in so each pin can be picked.
+  // Pins that are really close together turn into one circle with a number.
+  // Clicking the circle zooms in so you can pick each pin.
   if (L.markerClusterGroup) {
     pinLayer = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 40 });
   } else {
     pinLayer = L.featureGroup();
   }
   pinLayer.addTo(map);
-  map.setView([27.9, -82.73], 10); // Pinellas County
+  map.setView([27.9, -82.73], 10); // start on Pinellas County
 } else {
   showListInstead();
 }
 
 
 /* ---------- 7. Filters and buttons ---------- */
-// Redraw as you type or change a dropdown
+// Update the map as you type or change a dropdown
 mapSearch.addEventListener("input", render);
 
 mapCategory.addEventListener("change", function () {
@@ -264,7 +264,7 @@ document.getElementById("map-form").addEventListener("submit", function (event) 
   event.preventDefault();
 });
 
-// "Show on map" buttons in the list
+// The "Show on Map" buttons in the list
 mapList.addEventListener("click", function (event) {
   const button = event.target.closest("[data-show]");
   if (!button || !map) {
@@ -274,7 +274,7 @@ mapList.addEventListener("click", function (event) {
   const place = shownPlaces[index];
 
   switchView("map");
-  // If the pin is inside a numbered circle, zoom in until it shows
+  // If the pin is hiding inside a numbered circle, zoom in until you can see it
   if (pinLayer.zoomToShowLayer) {
     pinLayer.zoomToShowLayer(pins[index], function () {
       showPreview(index);
@@ -285,7 +285,7 @@ mapList.addEventListener("click", function (event) {
   }
 });
 
-// Links like map.html?city=Largo open the map already filtered
+// A link like map.html?city=Largo opens the map with that city already picked
 const mapParams = new URLSearchParams(window.location.search);
 if (getCategory(mapParams.get("category"))) {
   mapCategory.value = mapParams.get("category");
@@ -294,5 +294,5 @@ if (cities.includes(mapParams.get("city"))) {
   mapCity.value = mapParams.get("city");
 }
 
-// Draw everything when the page first loads
+// Show everything as soon as the page loads
 render();

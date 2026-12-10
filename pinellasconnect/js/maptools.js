@@ -1,11 +1,11 @@
 /* =========================================================
    maptools.js
-   Map helpers used by the Home page preview and the Map page.
-   The maps use Leaflet with free OpenStreetMap tiles, so no
-   API key or account is needed.
+   Map code that the Home page and the Map page both use.
+   The maps use Leaflet with free OpenStreetMap pictures, so we
+   don't need an API key or an account.
    ========================================================= */
 
-// Adds the map pictures (tiles) to a map
+// Adds the actual map pictures (called tiles) to a map
 function addBaseTiles(map) {
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -13,7 +13,7 @@ function addBaseTiles(map) {
   });
   tiles.addTo(map);
 
-  // If the tiles can't load (no internet), tell the Map page
+  // If the tiles can't load (like with no internet), let the Map page know
   tiles.once("tileerror", function () {
     if (typeof onTilesFailed === "function") {
       onTilesFailed();
@@ -21,8 +21,8 @@ function addBaseTiles(map) {
   });
 }
 
-// A round pin in the category's color, with its icon inside.
-// iconAnchor puts the bottom of the pin on the exact spot.
+// Makes a round pin in the category's color with its icon inside.
+// iconAnchor makes the bottom tip of the pin land on the right spot.
 function pinIcon(category) {
   return L.divIcon({
     className: "",

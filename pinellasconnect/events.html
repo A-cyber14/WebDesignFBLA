@@ -7,18 +7,18 @@
   <meta name="theme-color" content="#052039">
   <title>Events | Pinellas Connect</title>
   <link rel="icon" href="images/favicon.svg?v=51" type="image/svg+xml">
-  <!-- Fonts: Inter for text, Outfit for headings, Playfair Display for page titles -->
+  <!-- Fonts: Inter for regular text, Outfit for headings, and Playfair Display for the big page titles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=51">
 </head>
 <body>
-  <!-- Lets keyboard users jump past the header -->
+  <!-- Lets keyboard users skip right past the header -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
 
-  <!-- Header: logo, page links, and the Saved and More buttons (the same on every page) -->
+  <!-- The header: logo, page links, and the Saved and More buttons (it's the same on every page) -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html"><img src="images/logo.svg?v=51" alt="" width="40" height="40"><span class="logo-name">Pinellas <span>Connect</span></span></a>
@@ -37,19 +37,19 @@
   </header>
 
   <main id="main">
-    <!-- Photo banner with the page title -->
+    <!-- The photo banner with the page title on it -->
     <div class="photo-band">
       <div class="container page-intro">
       <h1>Events</h1>
       </div>
     </div>
 
-    <!-- The page content, on the white area below the photo -->
+    <!-- All the page's content goes here, on the white part under the photo -->
     <div class="page-panel">
 
     <div class="container">
       <div class="events-page">
-      <!-- Type and City dropdowns -->
+      <!-- The Type and City dropdowns -->
       <form class="filter-row" aria-label="Filter events" onsubmit="return false">
         <div class="field">
           <label for="event-type">Type</label>
@@ -61,11 +61,11 @@
         </div>
       </form>
 
-      <!-- How many events match, then the list (events.js fills it in) -->
+      <!-- How many events match, and then the list (events.js fills it in) -->
       <p id="event-count" class="results-count events-count" aria-live="polite"></p>
       <div id="event-list"></div>
       <div id="no-events" hidden></div>
-      <!-- Past events, hidden until you open this -->
+      <!-- Past events (hidden until you click to open it) -->
       <details id="past-events" class="past-events">
         <summary>Past Events (<span id="past-count">0</span>)</summary>
         <div id="past-list"></div>
@@ -75,7 +75,7 @@
     </div>
   </main>
 
-  <!-- Pop-up for resource and event details (main.js fills it in) -->
+  <!-- The pop-up that shows details for a resource or event (main.js fills it in) -->
   <dialog id="details-dialog" aria-labelledby="dialog-title">
     <div class="dialog-inner">
       <button id="close-dialog" class="icon-button close-button" type="button" aria-label="Close details"><span data-icon="close"></span></button>
@@ -83,7 +83,7 @@
     </div>
   </dialog>
 
-  <!-- "More" menu that slides in from the side -->
+  <!-- The "More" menu that slides in from the side -->
   <dialog id="menu-drawer" class="drawer" aria-label="More pages">
     <div class="drawer-inner">
       <div class="drawer-head">
@@ -100,7 +100,7 @@
     </div>
   </dialog>
 
-  <!-- Accessibility button and its settings panel -->
+  <!-- The accessibility button and the settings panel it opens -->
   <button id="a11y-button" class="a11y-launcher" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility settings"><span data-icon="disability"></span></button>
   <dialog id="a11y-panel" class="a11y-panel" aria-labelledby="a11y-title">
     <div class="drawer-inner">
@@ -120,7 +120,7 @@
     </div>
   </dialog>
 
-  <!-- Footer: links to every page and the emergency numbers -->
+  <!-- The footer: links to every page, plus the emergency numbers -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
@@ -149,7 +149,7 @@
     </div>
   </footer>
 
-  <!-- Scripts: the data first, then the shared code, then this page's own code -->
+  <!-- Scripts: the data loads first, then the code every page uses, then this page's own code -->
   <script src="js/data.js?v=51"></script>
   <script src="js/main.js?v=51"></script>
   <script src="js/events.js?v=51"></script>

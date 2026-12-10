@@ -1,14 +1,14 @@
 /* =========================================================
    saved.js
-   The Saved page: shows the resources you saved.
+   The Saved page. It shows all the resources you saved.
    ========================================================= */
 
-// The parts of the page this file changes
+// The parts of the page that this file fills in
 const savedList = document.getElementById("saved-list");
 const emptyMessage = document.getElementById("empty-saved");
 const savedTools = document.getElementById("saved-tools");
 
-// Shows a card for each saved resource, or the "nothing saved" message
+// Shows a card for each saved resource, or a "Nothing Saved Yet" message if there aren't any
 function showSaved() {
   const favorites = getFavorites();
 
@@ -18,7 +18,7 @@ function showSaved() {
   });
   savedList.innerHTML = html;
 
-  // The Print and Clear buttons only show when something is saved
+  // Only show the Print and Clear buttons if something is saved
   emptyMessage.hidden = favorites.length > 0;
   savedTools.hidden = favorites.length === 0;
 
@@ -29,18 +29,18 @@ function showSaved() {
   }
 }
 
-// main.js calls this after a Save button is clicked
+// main.js runs this when someone clicks a Save button, so the list updates
 function onFavoritesChanged() {
   showSaved();
 }
 
-// Print the list (the print styles in styles.css hide everything else)
+// Print the list (the print styles in styles.css hide everything else on the page)
 document.getElementById("print-button").addEventListener("click", function () {
   trackEvent("listsPrinted");
   window.print();
 });
 
-// Ask first, then remove everything from the list
+// Double-check with the person first, then clear the whole list
 document.getElementById("clear-button").addEventListener("click", function () {
   if (confirm("Remove all saved resources?")) {
     storageSet("favorites", []);
@@ -49,5 +49,5 @@ document.getElementById("clear-button").addEventListener("click", function () {
   }
 });
 
-// Show the list when the page first loads
+// Show the list as soon as the page loads
 showSaved();

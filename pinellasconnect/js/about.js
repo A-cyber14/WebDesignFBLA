@@ -1,10 +1,10 @@
 /* =========================================================
    about.js
-   Shows the success metrics counted in this browser
-   (in "Live counts from this browser" on the About page).
+   This shows the numbers we count in your browser, in the
+   "Live counts from this browser" part of the About page.
    ========================================================= */
 
-// The name shown in the table for each thing we count
+// What each count is called in the table
 const metricLabels = {
   searches: "Searches made",
   searchesWithNoResults: "Searches with no results",
@@ -18,7 +18,7 @@ const metricLabels = {
   feedbackSent: "Contact forms sent"
 };
 
-// Turns 3 out of 10 into "30%". Shows a dash if there's nothing to count.
+// Changes 3 out of 10 into "30%". If there's nothing to count yet, it shows a dash.
 function percent(part, total) {
   if (total === 0) {
     return "—";
@@ -26,18 +26,18 @@ function percent(part, total) {
   return Math.round(part / total * 100) + "%";
 }
 
-// Fills in the table and the three summary numbers
+// Puts the counts in the table and fills in the three numbers above it
 function showMetrics() {
   const metrics = storageGet("metrics", {});
 
-  // The table of counts
+  // Make one table row for each count
   let rows = "";
   for (const key in metricLabels) {
     rows += `<tr><th scope="row">${metricLabels[key]}</th><td>${metrics[key] || 0}</td></tr>`;
   }
   document.getElementById("metrics-body").innerHTML = rows;
 
-  // Zero-result rate and helpful rating
+  // How often searches found nothing, and how many people said "helpful"
   const searches = metrics.searches || 0;
   const noResults = metrics.searchesWithNoResults || 0;
   const yesVotes = metrics.helpfulYes || 0;
@@ -45,7 +45,7 @@ function showMetrics() {
   document.getElementById("zero-rate").textContent = percent(noResults, searches);
   document.getElementById("helpful-rate").textContent = percent(yesVotes, allVotes);
 
-  // Median (middle) time to resource
+  // The median (middle) time it took someone to find a resource
   const times = (metrics.timeToResource || []).slice();
   times.sort(function (a, b) {
     return a - b;
@@ -58,7 +58,7 @@ function showMetrics() {
   }
 }
 
-// The Reset button clears every count
+// The Reset button sets every count back to zero
 document.getElementById("reset-metrics").addEventListener("click", function () {
   storageSet("metrics", {});
   showMetrics();

@@ -1,35 +1,35 @@
 /* =========================================================
-   data.js: all of the website's content lives here.
+   data.js: all of the site's content is stored here.
    ---------------------------------------------------------
    DEMO DATA. Every organization, event, phone number, and map
-   pin in this file is FICTIONAL. It was written for the FBLA
-   Website Design project so the site can be judged without
-   sending anyone to a real service by mistake.
+   pin in this file is MADE UP. We wrote it for the FBLA Website
+   Design project so judges can try the site without anyone
+   getting sent to a real service by accident.
 
-   - Phone numbers use the 555-0100 to 555-0199 range, which is
-     reserved for fiction.
-   - Map pins sit near the center of each real Pinellas city.
-     They are not real addresses.
-   - There are no fictional crisis lines. Real emergency help
-     (911, 988, 211, county evacuation info) lives only on the
-     Emergency page and in the site header and footer, and it
-     links to official sources.
+   - Phone numbers use 555-0100 to 555-0199, which are saved
+     for movies and made-up stuff, so they never reach anyone.
+   - Map pins are near the middle of each real Pinellas city,
+     not at real addresses.
+   - We did NOT make up any crisis lines. The real emergency
+     numbers (911, 988, 211, and county evacuation info) are only
+     on the Emergency page, the header, and the footer, and they
+     link to the official sources.
 
-   City and category names are real so the site's filters make
+   The city and category names are real so the filters make
    sense for Pinellas County.
    ========================================================= */
 
 
-// The communities used by the location filter.
+// The cities you can pick in the City filter
 const cities = [
   "St. Petersburg", "Clearwater", "Largo", "Pinellas Park", "Dunedin",
   "Tarpon Springs", "Palm Harbor", "Safety Harbor", "Seminole", "Oldsmar",
   "Gulfport", "Treasure Island", "Madeira Beach", "St. Pete Beach", "East Lake"
 ];
 
-// Resource categories. "icon" is a key in the ICONS object in main.js.
-// "color" is a Florida ocean color (coral, sand, sea glass...) used on the
-// category's icon, card edge, and map pin.
+// The categories. "icon" is the name of an icon in main.js.
+// "color" is a beachy Florida color (coral, sand, sea glass...) that
+// shows up on the category's icon, the edge of its cards, and its map pin.
 const categories = [
   { id: "food",           name: "Food", short: "Food",                 icon: "food",           color: "#ff9e8a" },
   { id: "housing",        name: "Housing & Shelter", short: "Housing",    icon: "housing",        color: "#f6d38a" },
@@ -46,20 +46,20 @@ const categories = [
 ];
 
 /* ---------------------------------------------------------
-   Resource fields
-   id          unique text id (used in saved lists)
-   name        organization or program name (fictional)
-   categories  one or more category ids (first = main category)
-   description what it offers, in plain language
-   area        "countywide" = serves all of Pinellas County
-               "local"     = serves the area around its location
-   areaNote    extra detail about who or where it serves
-   locations   [{ label, address, city, lat, lng }] (may be empty)
-   phones      [{ label, number }]: the first is the main number
+   What each resource has
+   id          a short name for it, with no spaces (saved lists use this)
+   name        the name of the place or program (made up)
+   categories  one or more category ids (the first one is the main one)
+   description what it does, in plain words
+   area        "countywide" = helps anyone in Pinellas County
+               "local"     = helps people near where it is
+   areaNote    a little more about who or where it helps
+   locations   [{ label, address, city, lat, lng }] (can be empty)
+   phones      [{ label, number }]: the first one is the main number
    hours, eligibility, cost
-   ages        which age groups it serves: "children" (under 12),
+   ages        which age groups it helps: "children" (under 12),
                "teens" (12-17), "adults" (18-59), "seniors" (60+)
-   free        true when the service is free
+   free        true if it doesn't cost anything
    --------------------------------------------------------- */
 const resources = [
   /* ---------- Food ---------- */
@@ -351,8 +351,8 @@ const resources = [
 
 
 /* ---------------------------------------------------------
-   Events (fictional). Times are Eastern Time. Once an event's
-   end time has passed it moves to "Past events" on the Events page.
+   Events (also made up). The times are in Eastern Time. Once an
+   event is over, it moves down to "Past Events" on the Events page.
    --------------------------------------------------------- */
 const events = [
   { id: "ev-school-supplies", title: "Back-to-School Supply Drive", type: "Resource Fair",
