@@ -4,6 +4,7 @@
    Events that have ended move to "Past events."
    ========================================================= */
 
+// The parts of the page this file changes
 const typeSelect = document.getElementById("event-type");
 const eventCitySelect = document.getElementById("event-city");
 const eventList = document.getElementById("event-list");
@@ -12,6 +13,7 @@ const noEvents = document.getElementById("no-events");
 const pastBox = document.getElementById("past-events");
 const pastList = document.getElementById("past-list");
 
+// Events that haven't ended yet, soonest first (from main.js)
 const upcoming = upcomingEvents();
 
 // Past events, most recent first
@@ -33,6 +35,7 @@ types.forEach(function (type) {
 });
 
 
+// True if the event matches the Type and City dropdowns
 function matchesFilters(event) {
   const typeOK = typeSelect.value === "all" || event.type === typeSelect.value;
   const cityOK = eventCitySelect.value === "all" || event.city === eventCitySelect.value;
@@ -44,6 +47,7 @@ function monthName(event) {
   return new Date(event.start).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "America/New_York" });
 }
 
+// Draws the event list, the count, and the past events
 function showEvents() {
   const matches = upcoming.filter(matchesFilters);
   const pastMatches = past.filter(matchesFilters);
@@ -67,6 +71,7 @@ function showEvents() {
   }
   eventList.innerHTML = html;
 
+  // "1 event" or "21 events"
   if (matches.length === 1) {
     eventCount.textContent = "1 upcoming sample event";
   } else {
@@ -94,10 +99,12 @@ function showEvents() {
   } else {
     pastList.innerHTML = '<p class="muted">No past events match these filters.</p>';
   }
+  // Hide the Past Events section if nothing has ended yet
   document.getElementById("past-count").textContent = pastMatches.length;
   pastBox.hidden = past.length === 0;
 }
 
+// Redraw the list when a dropdown changes
 typeSelect.addEventListener("change", function () {
   trackEvent("filtersUsed");
   showEvents();
@@ -108,4 +115,5 @@ eventCitySelect.addEventListener("change", function () {
   showEvents();
 });
 
+// Draw the list when the page first loads
 showEvents();

@@ -1,10 +1,11 @@
 /* =========================================================
    resources.js
    Search and filters on the Resources page. The search box,
-   category, city, and "More filters" all work together.
+   the dropdowns, and the "Show Only" checkboxes all work together.
    Active filters show as small buttons you can click to remove.
    ========================================================= */
 
+// The search box, dropdowns, and checkboxes
 const form = document.getElementById("filter-form");
 const searchInput = document.getElementById("search");
 const categorySelect = document.getElementById("category");
@@ -28,13 +29,14 @@ function opensOnWeekends(resource) {
   const hours = resource.hours;
   return hours.includes("Sat") || hours.includes("Sun") || hours.includes("Daily");
 }
+// The parts of the page that show the results
 const resultsList = document.getElementById("results");
 const resultsCount = document.getElementById("results-count");
 const resultsNote = document.getElementById("results-note");
 const noResults = document.getElementById("no-results");
 const activeList = document.getElementById("active-filters");
 const resetButton = document.getElementById("reset-button");
-let statusTimer = null;
+let statusTimer = null;   // used to wait until typing pauses
 
 
 /* ---------- 1. Does a resource match the filters? ---------- */
@@ -57,6 +59,7 @@ function matchesFilters(resource) {
     }
   }
 
+  // Then each filter. If any one doesn't match, the resource is hidden.
   if (categorySelect.value !== "all" && !resource.categories.includes(categorySelect.value)) {
     return false;
   }
@@ -92,12 +95,14 @@ function showResults() {
     return a.name.localeCompare(b.name);
   });
 
+  // Build a card for each match and put them on the page
   let html = "";
   matches.forEach(function (resource) {
     html += createResourceCard(resource, "h2");
   });
   resultsList.innerHTML = html;
 
+  // "Showing all 19" or "Showing 4 of 19"
   if (matches.length === resources.length) {
     resultsCount.textContent = "Showing all " + resources.length + " sample resources";
   } else {
@@ -111,12 +116,14 @@ function showResults() {
     document.getElementById("results-status").textContent = resultsCount.textContent;
   }, 700);
 
+  // When a city is picked, explain why countywide services show up too
   if (citySelect.value === "all") {
     resultsNote.textContent = "";
   } else {
     resultsNote.textContent = "Includes countywide services plus places in " + citySelect.value + ".";
   }
 
+  // Show the "No Matches" message only when nothing matches
   noResults.hidden = matches.length > 0;
   showActiveFilters();
   updateAddressBar();
@@ -154,6 +161,7 @@ function showActiveFilters() {
     active.push(["inperson", "Walk-In Location"]);
   }
 
+  // One small button per filter that's on
   let html = "";
   active.forEach(function (item) {
     html += `<li><button class="active-chip" type="button" data-clear="${item[0]}">${escapeHTML(item[1])} <span aria-hidden="true">×</span><span class="visually-hidden">, remove filter</span></button></li>`;
@@ -161,7 +169,7 @@ function showActiveFilters() {
   activeList.innerHTML = html;
   resetButton.hidden = active.length === 0;
 
-  // Show how many "More filters" are on, like "More filters (1)"
+  // Show how many checkboxes are on, like "Show Only (1)"
   let moreCount = 0;
   if (freeCheckbox.checked) {
     moreCount++;
@@ -189,6 +197,7 @@ activeList.addEventListener("click", function (event) {
     return;
   }
 
+  // Turn off the filter that button stands for
   const which = chip.dataset.clear;
   if (which === "search") {
     searchInput.value = "";
@@ -233,6 +242,7 @@ function updateAddressBar() {
     params.set("city", citySelect.value);
   }
 
+  // No filters means a plain address with nothing after it
   let newAddress = window.location.pathname;
   if (params.toString() !== "") {
     newAddress = "?" + params.toString();
@@ -247,12 +257,14 @@ function updateAddressBar() {
 
 
 /* ---------- 5. Buttons and inputs ---------- */
+// Clears the search and every filter
 function resetFilters() {
   form.reset();
   showResults();
   searchInput.focus();
 }
 
+// Update the results with every letter typed
 searchInput.addEventListener("input", showResults);
 
 // When someone finishes typing a search, count it for the About page metrics
@@ -280,6 +292,7 @@ form.addEventListener("change", function (event) {
   showResults();
 });
 
+// Both Reset buttons (the one above the results and the one in "No Matches")
 resetButton.addEventListener("click", resetFilters);
 document.getElementById("reset-button-2").addEventListener("click", resetFilters);
 
@@ -299,6 +312,7 @@ if (cities.includes(urlSettings.get("city"))) {
   citySelect.value = urlSettings.get("city");
 }
 
+// Show the results when the page first loads
 const startingCount = showResults();
 if (startingCount === 0 && urlSettings.get("search")) {
   trackEvent("searchesWithNoResults");

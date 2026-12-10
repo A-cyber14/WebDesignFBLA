@@ -5,6 +5,7 @@
    map (keyboard, screen reader, or offline) still get everything.
    ========================================================= */
 
+// The parts of the page this file changes
 const mapApp = document.getElementById("map-app");
 const mapSearch = document.getElementById("map-search");
 const mapCategory = document.getElementById("map-category");
@@ -25,6 +26,7 @@ let shownPlaces = [];   // the places that match the filters right now
 
 
 /* ---------- 1. Which places match the filters? ---------- */
+// Every place that matches the search box, category, and city
 function getMatchingPlaces() {
   const searchText = mapSearch.value.trim().toLowerCase();
   const category = mapCategory.value;
@@ -43,6 +45,7 @@ function getMatchingPlaces() {
 
 
 /* ---------- 2. The card that opens when you pick a place ---------- */
+// Fills in the card for one place, then shows it
 function showPreview(index) {
   const place = shownPlaces[index];
   const resource = place.resource;
@@ -74,6 +77,7 @@ function showPreview(index) {
   });
 }
 
+// The X button hides the card and un-highlights the pin
 document.getElementById("preview-close").addEventListener("click", function () {
   preview.hidden = true;
   document.querySelectorAll(".pin.is-active").forEach(function (pin) {
@@ -83,6 +87,7 @@ document.getElementById("preview-close").addEventListener("click", function () {
 
 
 /* ---------- 3. Draw the list and the pins ---------- */
+// Redraws the list and the pins after any filter changes
 function render() {
   shownPlaces = getMatchingPlaces();
 
@@ -92,6 +97,7 @@ function render() {
     const resource = place.resource;
     const category = getCategory(resource.categories[0]);
 
+    // The "Show on Map" button only makes sense if the map loaded
     let showOnMapButton = "";
     if (mapLoaded) {
       showOnMapButton = `<button type="button" data-show="${index}">Show on Map<span class="visually-hidden">: ${resource.name}</span></button>`;
@@ -113,6 +119,7 @@ function render() {
   }
   mapList.innerHTML = listHTML;
 
+  // "1 location" or "12 locations"
   if (shownPlaces.length === 1) {
     mapCount.textContent = "1 location";
   } else {
@@ -136,6 +143,7 @@ function render() {
   if (!mapLoaded) {
     return;
   }
+  // Remove the old pins, then add one for each place
   pinLayer.clearLayers();
   pins = [];
   preview.hidden = true;
@@ -147,6 +155,7 @@ function render() {
       title: place.resource.name,
       alt: place.resource.name
     });
+    // Clicking a pin, or pressing Enter on it, opens its card
     pin.on("click", function () {
       showPreview(index);
     });
@@ -176,6 +185,7 @@ function fitPins() {
 
 
 /* ---------- 4. If the map can't load, show the list ---------- */
+// Shows a message and switches to the list
 function showListInstead() {
   document.getElementById("map-fallback").hidden = false;
   document.getElementById("map-offline").hidden = false;
@@ -189,6 +199,7 @@ function onTilesFailed() {
 
 
 /* ---------- 5. Map / List switch (phones and tablets) ---------- */
+// Shows either the map or the list (view is "map" or "list")
 function switchView(view) {
   mapApp.dataset.view = view;
   document.querySelectorAll("[data-view-button]").forEach(function (button) {
@@ -202,6 +213,7 @@ function switchView(view) {
   }
 }
 
+// The Map and List buttons
 document.querySelectorAll("[data-view-button]").forEach(function (button) {
   button.addEventListener("click", function () {
     switchView(button.dataset.viewButton);
@@ -234,6 +246,7 @@ if (mapLoaded) {
 
 
 /* ---------- 7. Filters and buttons ---------- */
+// Redraw as you type or change a dropdown
 mapSearch.addEventListener("input", render);
 
 mapCategory.addEventListener("change", function () {
@@ -281,4 +294,5 @@ if (cities.includes(mapParams.get("city"))) {
   mapCity.value = mapParams.get("city");
 }
 
+// Draw everything when the page first loads
 render();

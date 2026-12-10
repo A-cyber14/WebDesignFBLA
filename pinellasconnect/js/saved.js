@@ -3,10 +3,12 @@
    The Saved page: shows the resources you saved.
    ========================================================= */
 
+// The parts of the page this file changes
 const savedList = document.getElementById("saved-list");
 const emptyMessage = document.getElementById("empty-saved");
 const savedTools = document.getElementById("saved-tools");
 
+// Shows a card for each saved resource, or the "nothing saved" message
 function showSaved() {
   const favorites = getFavorites();
 
@@ -16,6 +18,7 @@ function showSaved() {
   });
   savedList.innerHTML = html;
 
+  // The Print and Clear buttons only show when something is saved
   emptyMessage.hidden = favorites.length > 0;
   savedTools.hidden = favorites.length === 0;
 
@@ -31,11 +34,13 @@ function onFavoritesChanged() {
   showSaved();
 }
 
+// Print the list (the print styles in styles.css hide everything else)
 document.getElementById("print-button").addEventListener("click", function () {
   trackEvent("listsPrinted");
   window.print();
 });
 
+// Ask first, then remove everything from the list
 document.getElementById("clear-button").addEventListener("click", function () {
   if (confirm("Remove all saved resources?")) {
     storageSet("favorites", []);
@@ -44,4 +49,5 @@ document.getElementById("clear-button").addEventListener("click", function () {
   }
 });
 
+// Show the list when the page first loads
 showSaved();

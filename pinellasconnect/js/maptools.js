@@ -21,7 +21,8 @@ function addBaseTiles(map) {
   });
 }
 
-// A round blue pin with the category's icon inside
+// A round pin in the category's color, with its icon inside.
+// iconAnchor puts the bottom of the pin on the exact spot.
 function pinIcon(category) {
   return L.divIcon({
     className: "",

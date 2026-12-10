@@ -4,6 +4,7 @@
    message isn't actually sent anywhere.
    ========================================================= */
 
+// The form and the thank-you box that replaces it
 const form = document.getElementById("contact-form");
 const successBox = document.getElementById("form-success");
 
@@ -26,14 +27,17 @@ function looksLikeEmail(email) {
   return at > 0 && dot > at + 1 && dot < email.length - 1 && !email.includes(" ");
 }
 
+// Checks every field when the Send button is pressed
 form.addEventListener("submit", function (event) {
   event.preventDefault(); // stop the page from reloading
 
+  // What the person typed, without extra spaces
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const topic = document.getElementById("topic").value;
   const message = document.getElementById("message").value.trim();
 
+  // Check each field. Any problem shows a message and sets valid to false.
   let valid = true;
 
   if (name === "") {

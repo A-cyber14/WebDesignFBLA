@@ -4,6 +4,7 @@
    (in "Live counts from this browser" on the About page).
    ========================================================= */
 
+// The name shown in the table for each thing we count
 const metricLabels = {
   searches: "Searches made",
   searchesWithNoResults: "Searches with no results",
@@ -25,6 +26,7 @@ function percent(part, total) {
   return Math.round(part / total * 100) + "%";
 }
 
+// Fills in the table and the three summary numbers
 function showMetrics() {
   const metrics = storageGet("metrics", {});
 
@@ -56,6 +58,7 @@ function showMetrics() {
   }
 }
 
+// The Reset button clears every count
 document.getElementById("reset-metrics").addEventListener("click", function () {
   storageSet("metrics", {});
   showMetrics();
