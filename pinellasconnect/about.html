@@ -41,7 +41,7 @@
     <div class="photo-band">
       <div class="container page-intro">
       <h1>About</h1>
-      <p class="lead">Pinellas Connect is an FBLA Website Design project that demonstrates how residents could find community resources in Pinellas County.</p>
+      <p class="lead">Pinellas Connect is a community resource website prototype that shows how residents can find and navigate local support services.</p>
       </div>
     </div>
 
@@ -49,16 +49,11 @@
     <div class="page-panel">
 
     <div class="container">
-      <!-- Explains that the listings are just samples -->
+      <!-- What the site is and why the listings are made up -->
       <section class="row" id="demo-data">
-        <h2>About the Data</h2>
+        <h2>About the Site</h2>
         <div class="row-body">
-          <ul class="points">
-          <li>Every listing, event, phone number, and map pin is <strong>fictional</strong>. They show how the site works without sending anyone to a real service by mistake.</li>
-          <li>Phone numbers use the 555-0100 to 555-0199 range, which is reserved for fiction. Pins sit near each city's center, not at real addresses.</li>
-          <li>There are no fictional crisis lines. The <a href="emergency.html">Emergency page</a>, header, and footer use only real, official numbers and links, with sources listed.</li>
-          <li>City names and categories are real, so the filters make sense for Pinellas County.</li>
-        </ul>
+          <p>Pinellas Connect is a community resource website prototype designed to demonstrate how residents can find and navigate local support services. All resource listings, events, phone numbers, and map markers are <strong>fictional</strong>. They demonstrate how the website works without directing users to unverified services. All fictional phone numbers use the reserved 555-0100 to 555-0199 range. The <a href="emergency.html">Emergency page</a>, header, and footer use real, verified emergency numbers and official links, with sources provided. Real Pinellas County city names and resource categories are used to make browsing and filtering realistic.</p>
         </div>
       </section>
       <section class="row">
@@ -66,14 +61,16 @@
         <h2>Design Decisions</h2>
         <div class="row-body">
           <ul class="points">
-          <li><strong>Search first.</strong> A large search bar opens the home page, because many users go straight to search [1].</li>
-          <li><strong>Filters beside results.</strong> On a computer, category, city, and cost filters sit in a sidebar next to the results and update them instantly, a common pattern for browsing large lists [2]. On phones they stack above the results.</li>
-          <li><strong>Ocean theme.</strong> An underwater photo with sunlight coming through the water sits behind every page. Each page has one dark frosted-glass panel, so the text stays easy to read. Aqua marks links and the page you are on. Coral marks the main buttons. Red is saved for emergencies.</li>
-          <li><strong>A color for each category.</strong> Every category has its own Florida ocean color, like coral for Food and sand for Housing. The same color shows on the category icon, the edge of each resource card, and the map pins, so you can match them at a glance. Wavy lines under headings and along the photo and footer finish the ocean look. High Contrast mode turns all of this back to plain black and white.</li>
-          <li><strong>One glass panel per page.</strong> Each page's content sits in one sea-blue glass panel that overlaps the photo. On phones, lists sit right on the panel instead of in another box, so the text has more room. Each category has its own icon.</li>
-          <li><strong>Phone first.</strong> Most U.S. adults own a smartphone [3], so every page was laid out for phones first, then tablet and desktop.</li>
-          <li><strong>The same parts on every page.</strong> One header, footer, list row, button, and pop-up design, so people learn the site once.</li>
-          <li><strong>Three fonts.</strong> Playfair Display for page titles and the logo, Outfit for headings, and Inter for body text [4].</li>
+          <li><strong>Search first.</strong> A prominent search bar is featured on the home page to help visitors quickly find the resources they need [1].</li>
+          <li><strong>Convenient filtering.</strong> Desktop users can filter results by category, city, age group, and cost using a sidebar. On mobile, these filters appear above the results. Changes update the results instantly [2].</li>
+          <li><strong>Ocean-inspired theme.</strong> An underwater photograph with sunlight shining through the water creates a distinctive hero section. A soft, light-blue, ocean-inspired translucent background with wave borders continues throughout the rest of the content.</li>
+          <li><strong>Navy navigation bar.</strong> A dark navy header provides strong contrast against the lighter page background. Rounded navigation elements make the main pages easy to identify and access.</li>
+          <li><strong>Resource cards.</strong> Each resource is shown in its own card with a category label, a short description, cost and eligibility details, and direct links to more information.</li>
+          <li><strong>Consistent color system.</strong> Navy establishes the main visual identity, aqua highlights links and interactive elements, coral emphasizes important actions, and red is reserved for emergency information.</li>
+          <li><strong>Consistent navigation and components.</strong> A shared header, footer, navigation system, and set of buttons keep the experience familiar across the website.</li>
+          <li><strong>Mobile-first design.</strong> The website was designed for smaller screens first and adapts its navigation, category layouts, and resource cards for phones, tablets, and desktop computers [3].</li>
+          <li><strong>Typography and hierarchy.</strong> Playfair Display is used for the logo and major titles, Outfit for headings, and Inter for body text to create a consistent visual hierarchy [4].</li>
+          <li><strong>Accessible interaction controls.</strong> A dedicated accessibility button provides extra reading and display options, while the Saved page lets visitors revisit resources they have bookmarked.</li>
         </ul>
         </div>
       </section>
@@ -82,14 +79,14 @@
         <h2>Accessibility</h2>
         <div class="row-body">
           <ul class="points">
-          <li>Text meets WCAG 2.2 AA contrast of at least 4.5:1 [5].</li>
-          <li>Buttons and links are at least 24 by 24 pixels (WCAG 2.5.8), and most are 40–48 pixels [5][6].</li>
-          <li>Everything works with a keyboard, with a visible focus ring and a “Skip to main content” link.</li>
-          <li>Result counts and save confirmations are announced to screen readers (WCAG 4.1.3) [5].</li>
-          <li>The map has a list view with the same results, so nothing is shown only visually.</li>
-          <li>An accessibility button in the bottom-left corner of every page with larger text, high contrast, reading highlight, and reading spacing (WCAG 1.4.12). Settings are saved on this device.</li>
-          <li>Pages reflow at 320 pixels wide and at 200% text without sideways scrolling (WCAG 1.4.10, 1.4.4).</li>
-          <li>Animations turn off for people who prefer reduced motion [7].</li>
+          <li>Text and background combinations are designed to meet WCAG 2.2 AA contrast requirements, including a minimum 4.5:1 ratio for text [5].</li>
+          <li>Buttons and links meet the WCAG 2.5.8 minimum target size of 24 × 24 pixels, with most interactive elements measuring 40–48 pixels [5][6].</li>
+          <li>All major features are keyboard accessible, with visible focus indicators and a “Skip to main content” link.</li>
+          <li>Search result updates and save confirmations are announced to assistive technologies, following WCAG 4.1.3 [5].</li>
+          <li>A list-based version of the map provides the same information without relying on visual map interaction.</li>
+          <li>Every page includes an accessibility button with options for larger text, high contrast, reading highlights, and increased text spacing. Preferences are saved locally on the device.</li>
+          <li>Pages adapt to screens as narrow as 320 pixels and support 200% text resizing without horizontal scrolling [5].</li>
+          <li>Animations are turned off for visitors who have the reduced-motion setting turned on in their device [7].</li>
         </ul>
         </div>
       </section>
@@ -103,14 +100,14 @@
             <caption class="visually-hidden">Success metrics and targets</caption>
             <thead><tr><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">How We Measure</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Task completion rate</th><td>90% or more</td><td>Moderated test with 5+ users [8]: “Find a food pantry in your city, save it, and reopen it from Saved.”</td></tr>
-              <tr><th scope="row">Time to resource</th><td>Median 60 seconds or less</td><td>From opening the site to opening the right resource's details. Also logged in this browser (below).</td></tr>
-              <tr><th scope="row">Interactions to resource</th><td>6 or fewer</td><td>Clicks or taps for the food pantry task. Current design: 6.</td></tr>
-              <tr><th scope="row">Zero-result search rate</th><td>Under 10%</td><td>Searches that return nothing, which shows missing content.</td></tr>
-              <tr><th scope="row">Helpfulness rating</th><td>80% or more “Yes”</td><td>“Was this helpful?” in each details pop-up.</td></tr>
-              <tr><th scope="row">System Usability Scale (SUS)</th><td>80 or higher</td><td>Ten-question survey after testing [9].</td></tr>
-              <tr><th scope="row">Lighthouse accessibility score</th><td>95 or higher</td><td>Chrome DevTools audit of every page.</td></tr>
-              <tr><th scope="row">Core Web Vitals</th><td>“Good”</td><td>LCP under 2.5 s, INP under 200 ms, CLS under 0.1 [10].</td></tr>
+              <tr><th scope="row">Task Completion Rate</th><td>At least 90%</td><td>Test with 5 or more users by asking them to find, save, and reopen a local food pantry [8].</td></tr>
+              <tr><th scope="row">Time to Find a Resource</th><td>Median 60 seconds or less</td><td>Measure the time between opening the website and opening the correct resource’s details.</td></tr>
+              <tr><th scope="row">Number of Interactions</th><td>6 or fewer</td><td>Count the clicks or taps needed to complete the food pantry task. The current design requires 6.</td></tr>
+              <tr><th scope="row">Zero-Result Search Rate</th><td>Below 10%</td><td>Track how often searches return no results to find gaps in the available resources.</td></tr>
+              <tr><th scope="row">Helpfulness Rating</th><td>At least 80% positive</td><td>Collect user feedback through the “Was this helpful?” option in each resource’s details pop-up.</td></tr>
+              <tr><th scope="row">System Usability Scale (SUS)</th><td>80 or higher</td><td>Have users complete the standard ten-question usability survey after testing [9].</td></tr>
+              <tr><th scope="row">Accessibility Score</th><td>95 or higher</td><td>Use Chrome DevTools Lighthouse to check the accessibility of each page.</td></tr>
+              <tr><th scope="row">Core Web Vitals</th><td>All rated “Good”</td><td>Check loading speed, responsiveness, and visual stability using the LCP, INP, and CLS benchmarks [10].</td></tr>
             </tbody>
           </table>
         </div>
@@ -130,13 +127,13 @@
       </section>
       <section class="row">
         <!-- How we planned and built the site -->
-        <h2>How It Was Built</h2>
+        <h2>How We Built It</h2>
         <div class="row-body">
           <ul class="points">
-          <li><strong>Plan:</strong> chose resident needs and categories, sketched phone-first wireframes, and mapped 8 pages.</li>
-          <li><strong>Design:</strong> built one design system of colors, type sizes, spacing, and components.</li>
-          <li><strong>Build:</strong> plain HTML, CSS, and JavaScript with all listings in one data file, so every page stays in sync.</li>
-          <li><strong>Test:</strong> checked phone, tablet, and desktop layouts, keyboard use, contrast, and the map's offline fallback.</li>
+          <li><strong>Planning:</strong> We identified the needs of our community and planned the website’s eight pages. We made several sketches to organize our ideas before development.</li>
+          <li><strong>Design:</strong> We went through three different designs before choosing our final ocean theme. We focused on consistent colors, fonts, and layouts that represent Pinellas County.</li>
+          <li><strong>Development:</strong> We built the website from scratch using HTML, CSS, and JavaScript, and used Visual Studio Code to write and organize our code.</li>
+          <li><strong>Testing:</strong> We tested the website on computers, tablets, and phones, and used feedback from our friends to improve the layout, features, and mobile experience.</li>
         </ul>
         </div>
       </section>
@@ -161,7 +158,7 @@
           <li>Background photo: “Sun light in the Underwater” by Mudasir Zainuddin, via <a href="https://commons.wikimedia.org/wiki/File:Sun_light_in_the_Underwater.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
           <li>Emergency image: “Hurricane Milton Eyes Florida,” GOES-16 imagery by NOAA and CSU/CIRA, via <a href="https://commons.wikimedia.org/wiki/File:Hurricane_Milton_Eyes_Florida_(CIRA_2024-10-08_-_2024010082220_g16_fd_geocolor_milton-eyes-florida_labels).png">Wikimedia Commons</a>, public domain.</li>
           <li>Map: Leaflet 1.9.4 (BSD-2-Clause). Map data © OpenStreetMap contributors (ODbL).</li>
-          <li>Fonts: Inter and Outfit (SIL Open Font License) via Google Fonts.</li>
+          <li>Fonts: Inter, Outfit, and Playfair Display (SIL Open Font License) via Google Fonts.</li>
           <li>Logo and icons: original work for this project.</li>
           <li>Independent FBLA student project. Not affiliated with Pinellas County Government.</li>
         </ul>
