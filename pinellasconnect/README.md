@@ -1,80 +1,173 @@
+
 # Pinellas Connect
 
-This is my website for the 2026–27 FBLA Website Design event. The topic this year is a **Community Resource Website**, so I made a site that helps people in Pinellas County, Florida find things like food pantries, housing help, clinics, job programs, and events.
+2026–2027 FBLA Website Design Competition  
+East Lake High School | District XII  
+Competition Topic: Community Resource Website
 
-**All of the listings, events, phone numbers, and map pins are made up.** I used fake data on purpose so nobody gets sent to a real place by mistake. The only real information is on the Emergency page (911, 988, 211, and the county's hurricane links), and I listed where each of those comes from.
+## Project Overview
 
-## How to open it
+Pinellas Connect is a community resource website created to help
+residents of Pinellas County, Florida, find local services, community
+events, and emergency information in one place.
 
-The easiest way is to go to webdesignfbla.vercel.app
+Our goal was to make community information easier to find by creating
+a website that is organized, accessible, and easy to use. We also
+focused on making the website visually appealing and compatible
+with different devices.
 
-You can also run it with a small local server:
+## Live Website
 
+https://webdesignfbla.vercel.app
+
+## How to Run the Website
+
+The website was built using HTML, CSS, and JavaScript without
+any frameworks.
+
+1. Download and extract the source code.
+2. Open a terminal in the project folder.
+3. Run the following command:
+
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+4. Open http://localhost:8000 in your web browser.
+
+An internet connection is recommended for features such as the
+interactive map and online fonts.
+
+## Website Pages
+
+| Page | Description |
+|---|---|
+| Home | Introduces the website and helps users quickly find resources. |
+| Resources | Allows users to search, filter, and save local resources. |
+| Map | Shows resource locations on an interactive map and list. |
+| Events | Shows upcoming community events and their information. |
+| Saved | Allows users to view and print their saved resources. |
+| Emergency | Provides emergency phone numbers and hurricane preparedness information. |
+| About | Explains our development process, design choices, goals, and sources. |
+| Contact | Includes a demonstration contact form that checks user input. |
+
+## Technologies Used
+
+- HTML5: Structure and content of the website
+- CSS3: Colors, layouts, styling, and animations
+- JavaScript: Search, filters, and interactive features
+- Local Storage: Saving resources and user preferences
+- Leaflet: Interactive map
+- OpenStreetMap: Map data
+- Vercel: Website hosting
+
+## Project Structure
+
+```text
+fbla-community-hub/
+├── index.html
+├── resources.html
+├── map.html
+├── events.html
+├── saved.html
+├── emergency.html
+├── about.html
+├── contact.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── data.js
+│   ├── main.js
+│   ├── maptools.js
+│   ├── home.js
+│   ├── resources.js
+│   ├── map.js
+│   ├── events.js
+│   ├── saved.js
+│   ├── about.js
+│   └── contact.js
+├── images/
+└── README.md
 ```
-cd fbla-community-hub
-python3 -m http.server
-```
 
-Then go to http://localhost:8000.
+All community resource and event information is stored in
+`js/data.js`. This makes it easier to add, remove, or update
+information without having to change multiple files.
 
-## The pages
+## Design Choices
 
-- **Home** – a big photo with a search bar, categories, a few resources to start with, a map preview, and emergency phone numbers
-- **Resources** – search and filter by category, city, and cost, then save the ones you want
-- **Map** – every location on a map, with a list next to it that shows the same places
-- **Events** – upcoming events by month; click any event to see the details
-- **Saved** – the resources you saved (they stay in your browser), with a print button
-- **Emergency** – real numbers to call and official hurricane links
-- **About** – why I made the site, how I designed it, how I'd measure if it works, and my sources
-- **Contact** – a form that checks what you typed (it's a demo, so it doesn't actually send anything)
+We chose an ocean theme because Pinellas County is surrounded
+by water and is known for its beaches and coastal communities.
+We used aqua and coral throughout the website to match this theme.
 
-## How the code is set up
+We kept the navigation bar, footer, buttons, colors, and fonts
+consistent across the website. This helps users navigate between
+pages without having to adjust to a different layout.
 
-I used plain HTML, CSS, and JavaScript. No frameworks.
-
-```
-index.html, resources.html, map.html, events.html,
-saved.html, emergency.html, about.html, contact.html
-
-css/styles.css     all the styling for every page
-js/data.js         all the listings and events
-js/main.js         code every page uses (saving, pop-ups, menu, accessibility settings)
-js/maptools.js     map helpers
-js/home.js, resources.js, map.js, events.js, saved.js, about.js, contact.js
-                   code for each page
-images/            the logo and the two photos
-```
-
-All the content lives in `js/data.js`, so to change a listing or add an event you only have to edit one file.
-
-## Design choices
-
-- Ocean look: an underwater photo with sunlight coming through the water sits behind every page, and each page has one dark frosted-glass panel. Aqua is for links, coral is for the main buttons
-- A peach-to-pink gradient for buttons and the home headline, and red only for 911
-- The same header, footer, buttons, and lists on every page
-- Works on phones, tablets, and computers
-- On the home page, the waterfront photo sits in a glowing frame next to the search bar
+We also designed the website to work on computers, tablets,
+and mobile devices so that more people can access it.
 
 ## Accessibility
 
-- An accessibility button in the bottom-left corner of every page, with larger text, high contrast, a reading highlight, and extra spacing. Your settings are saved.
-- Everything works with a keyboard, and you can always see where you are
-- The map has a list version, so you don't have to use the map
-- Search results and saved items get read out by screen readers
-- Animations turn off if your device is set to reduce motion
+We wanted our website to be accessible to people with different
+needs and abilities. To help achieve this, we included the
+following features:
 
-## Measuring success
+- Adjustable text size
+- High-contrast mode
+- Reading highlights
+- Adjustable reading spacing
+- Keyboard navigation
+- Visible keyboard focus indicators
+- Screen reader support
+- Reduced motion settings
+- A list view as an alternative to the interactive map
+- Saved accessibility preferences
 
-On the About page I set goals, like having at least 90% of people find a food pantry and save it, and having people find what they need in under 60 seconds. The site also counts a few things in your browser (searches, saves, and "Was this helpful?" votes) so you can see it working.
+Users can change their accessibility settings on any page,
+and their preferences are saved in their browser.
 
-## Sources and credits
+## Measuring Success
 
-- Background photo: "Sun light in the Underwater" by Mudasir Zainuddin on Wikimedia Commons (CC BY-SA 4.0)
-- Emergency photo: Hurricane Milton satellite image from NOAA and CSU/CIRA (public domain)
-- Map: Leaflet and OpenStreetMap
-- Fonts: Inter by Rasmus Andersson and Outfit (Google Fonts)
-- Emergency info: Pinellas County Emergency Management, the National Hurricane Center, the National Weather Service, FEMA, the 988 Lifeline, and First Contact 211
-- The design research I used (Nielsen Norman Group, WCAG 2.2, and others) is listed on the About page
-- I made the logo and icons myself
+We created several goals to measure how useful and easy to use
+our website is:
 
-This is a student project. It's not connected to Pinellas County Government.
+- At least 90% of users can complete a given task.
+- Users can find a resource in under 60 seconds.
+- Users provide positive feedback about the website.
+- The website receives strong accessibility and usability scores.
+
+The website also keeps track of searches, saved resources,
+and helpfulness votes in the user's browser.
+
+More information about our goals and how we plan to measure
+them can be found on the About page.
+
+## Sources and Credits
+
+- Background photo: "Sun light in the Underwater" by
+  Mudasir Zainuddin, Wikimedia Commons (CC BY-SA 4.0)
+- Hurricane Milton satellite image: NOAA and CSU/CIRA
+- Interactive map: Leaflet and OpenStreetMap
+- Fonts: Inter and Outfit
+- Design research: Nielsen Norman Group and WCAG 2.2
+- Emergency information: Pinellas County Emergency Management,
+  National Hurricane Center, National Weather Service, FEMA,
+  988 Lifeline, and First Contact 211
+- The logo and icons were created for this project.
+
+Additional sources and references can be found on the About page.
+
+## Disclaimer
+
+Pinellas Connect was created as a student project for the
+2026–2027 FBLA Website Design competition.
+
+The community resource listings, events, phone numbers, and
+map locations use fictional data for demonstration purposes.
+However, the emergency information comes from official sources.
+
+The contact form is also a demonstration and does not
+send messages.
+
+This website is not affiliated with Pinellas County Government.
